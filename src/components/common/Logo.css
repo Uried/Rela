@@ -1,0 +1,29 @@
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  color: var(--plum);
+  line-height: 1;
+}
+
+.logo__dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: 0.14rem;
+  border-radius: 50%;
+  background: var(--sand);
+  align-self: flex-end;
+  transform: translateY(-0.12rem);
+  transition: transform var(--dur) var(--ease);
+}
+
+.logo:hover .logo__dot {
+  transform: translateY(-0.32rem);
+}
+
+.logo--light {
+  color: var(--cream);
+}

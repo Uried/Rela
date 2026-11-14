@@ -1,0 +1,38 @@
+# Rela — notes pour les agents
+
+## Stack
+
+React 19 (JS uniquement, pas de TypeScript) + Vite, React Router DOM,
+CSS personnalisé (pas de framework CSS), Lucide React, GSAP.
+
+## Commandes
+
+- `npm run dev` — serveur de dev
+- `npm run build` — vérifier la compilation
+- `npm run lint` — oxlint
+
+## Conventions
+
+- Couleurs et tokens : `src/styles/tokens.css` (prune `#493451`, sable `#D8C4A5`).
+- Typographies : Fraunces Variable (titres) / Inter Variable (corps),
+  importées dans `src/main.jsx` via Fontsource.
+- Contenus FR externalisés : `src/data/` — ne pas écrire de textes métier
+  dans les composants.
+- Routes : constantes dans `src/routes/routes.js`, déclaration dans
+  `src/routes/AppRoutes.jsx`. Les pages non construites utilisent
+  `pages/Placeholder.jsx`.
+- Accès données : passer par `src/services/` (apiClient prêt pour le
+  backend PHP, base URL via `VITE_API_BASE_URL`).
+- Pages auth `/inscription` & `/connexion` : rendues dans
+  `components/layout/AuthLayout.jsx` (écran partagé, sans navbar/footer
+  globale). Champs réutilisables dans `src/components/form/`, validateurs
+  dans `src/utils/validation.js`, textes dans `src/data/authContent.js`.
+- Wizard `/creer-profil` : page autonome (chrome dédié), étapes dans
+  `components/onboarding/steps/`, brouillon persisté en `sessionStorage`
+  (clé `rela.profileDraft`), options/textes dans
+  `src/data/onboardingContent.js`, validations par étape dans
+  `src/utils/profileValidation.js`.
+- Animations : composant `components/common/Reveal.jsx` (GSAP ScrollTrigger,
+  respecte prefers-reduced-motion). Ne pas appliquer de transform CSS sur un
+  élément animé par Reveal — utiliser un enfant interne ou des marges.
+- Pas de backend, pas d'auth réelle, pas d'appel API externe pour l'instant.

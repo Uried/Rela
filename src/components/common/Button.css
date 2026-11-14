@@ -1,0 +1,93 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 550;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--md {
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.btn--lg {
+  padding: 1.05rem 2rem;
+  font-size: 1.0625rem;
+}
+
+.btn--sm {
+  padding: 0.6rem 1.15rem;
+  font-size: 0.875rem;
+}
+
+.btn--primary {
+  background: var(--plum);
+  color: var(--cream);
+}
+
+.btn--primary:hover {
+  background: var(--plum-600);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.btn--secondary {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn--secondary:hover {
+  border-color: var(--plum-400);
+  color: var(--plum);
+  background: var(--white);
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  padding-inline: 0.75rem;
+  color: var(--text);
+}
+
+.btn--ghost:hover {
+  color: var(--plum);
+}
+
+.btn--sand {
+  background: var(--sand);
+  color: var(--plum-950);
+}
+
+.btn--sand:hover {
+  background: var(--sand-300);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.btn--outline-light {
+  background: transparent;
+  border-color: rgb(251 249 244 / 0.55);
+  color: var(--cream);
+}
+
+.btn--outline-light:hover {
+  border-color: var(--cream);
+  background: rgb(251 249 244 / 0.1);
+  transform: translateY(-1px);
+}

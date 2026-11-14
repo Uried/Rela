@@ -1,0 +1,66 @@
+:root {
+  /* ── Couleurs principales ─────────────────────────────── */
+  --plum-950: #2c1f33;
+  --plum-900: #372741;
+  --plum-800: #412d4b;
+  --plum: #493451;
+  --plum-600: #5a4364;
+  --plum-400: #7d6687;
+  --plum-200: #b8a7c1;
+  --plum-100: #e9e2ee;
+
+  --sand-700: #b19368;
+  --sand-600: #c3a67d;
+  --sand: #d8c4a5;
+  --sand-300: #e5d5bb;
+  --sand-200: #efe3cf;
+  --sand-100: #f7f0e3;
+
+  --cream: #fbf9f4;
+  --white: #ffffff;
+
+  --ink: #2b2231;
+  --text: #4d4354;
+  --text-muted: #7a6e81;
+  --line: #e8e0d8;
+  --line-strong: #d9cbba;
+
+  --danger: #9c3f3f;
+  --danger-soft: #f6e9e6;
+  --success: #4a6b52;
+  --success-soft: #e9f0ea;
+
+  /* ── Typographie ──────────────────────────────────────── */
+  --font-display: "Fraunces Variable", "Georgia", serif;
+  --font-body: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+
+  --fs-eyebrow: 0.75rem;
+  --fs-small: 0.875rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.125rem, 1rem + 0.7vw, 1.375rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --fs-h2: clamp(2.1rem, 1.6rem + 2.3vw, 3.125rem);
+  --fs-display: clamp(2.65rem, 1.95rem + 3.4vw, 4.4rem);
+
+  /* ── Layout & espacements ─────────────────────────────── */
+  --container: 75rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --space-section: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --header-h: 4.75rem;
+
+  /* ── Rayons, ombres, transitions ──────────────────────── */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2.25rem;
+
+  --shadow-card:
+    0 1px 2px rgb(44 31 51 / 0.05),
+    0 14px 34px -18px rgb(44 31 51 / 0.2);
+  --shadow-lift:
+    0 2px 4px rgb(44 31 51 / 0.06),
+    0 26px 52px -22px rgb(44 31 51 / 0.3);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.21, 1);
+  --dur: 0.28s;
+}
