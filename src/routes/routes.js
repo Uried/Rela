@@ -16,6 +16,15 @@ export const ROUTES = {
   dashboardHistory: "/tableau-de-bord/historique",
   dashboardNotifications: "/tableau-de-bord/notifications",
   dashboardSettings: "/tableau-de-bord/parametres",
+  admin: "/admin",
+  adminMembers: "/admin/membres",
+  adminMemberDetail: "/admin/membres/:id",
+  adminProfiles: "/admin/profils",
+  adminRequests: "/admin/demandes",
+  adminPayments: "/admin/paiements",
+  adminReports: "/admin/signalements",
+  adminActivity: "/admin/activite",
+  adminSettings: "/admin/parametres",
   about: "/a-propos",
   contact: "/contact",
   faq: "/faq",
@@ -25,6 +34,7 @@ export const ROUTES = {
 };
 
 export const paymentPath = (requestId) => `/paiement/${requestId}`;
+export const adminMemberPath = (id) => `/admin/membres/${id}`;
 
 export const PLACEHOLDER_TITLES = {
   [ROUTES.about]: "À propos",

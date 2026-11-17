@@ -18,6 +18,16 @@ import Historique from "../pages/dashboard/Historique";
 import Notifications from "../pages/dashboard/Notifications";
 import Parametres from "../pages/dashboard/Parametres";
 import Paiement from "../pages/Paiement";
+import AdminLayout from "../components/admin/AdminLayout";
+import AdminVueEnsemble from "../pages/admin/AdminVueEnsemble";
+import AdminMembres from "../pages/admin/AdminMembres";
+import AdminMembreDetail from "../pages/admin/AdminMembreDetail";
+import AdminProfils from "../pages/admin/AdminProfils";
+import AdminDemandes from "../pages/admin/AdminDemandes";
+import AdminPaiements from "../pages/admin/AdminPaiements";
+import AdminSignalements from "../pages/admin/AdminSignalements";
+import AdminActivite from "../pages/admin/AdminActivite";
+import AdminParametres from "../pages/admin/AdminParametres";
 import Placeholder from "../pages/Placeholder";
 import NotFound from "../pages/NotFound";
 import { PLACEHOLDER_ROUTES, ROUTES } from "./routes";
@@ -31,6 +41,18 @@ export default function AppRoutes() {
       </Route>
 
       <Route path={ROUTES.createProfile} element={<CreerProfil />} />
+
+      <Route path={ROUTES.admin} element={<AdminLayout />}>
+        <Route index element={<AdminVueEnsemble />} />
+        <Route path="membres" element={<AdminMembres />} />
+        <Route path="membres/:id" element={<AdminMembreDetail />} />
+        <Route path="profils" element={<AdminProfils />} />
+        <Route path="demandes" element={<AdminDemandes />} />
+        <Route path="paiements" element={<AdminPaiements />} />
+        <Route path="signalements" element={<AdminSignalements />} />
+        <Route path="activite" element={<AdminActivite />} />
+        <Route path="parametres" element={<AdminParametres />} />
+      </Route>
 
       <Route element={<PageLayout />}>
         <Route index element={<Home />} />
