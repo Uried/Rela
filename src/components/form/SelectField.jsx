@@ -13,6 +13,7 @@ export default function SelectField({
   required = false,
   optional = false,
   placeholder = "Sélectionner…",
+  emptyOption,
   options,
 }) {
   const showError = Boolean(touched && error);
@@ -38,9 +39,13 @@ export default function SelectField({
           aria-invalid={showError || undefined}
           aria-describedby={showError ? `${id}-error` : undefined}
         >
-          <option value="" disabled>
-            {placeholder}
-          </option>
+          {emptyOption ? (
+            <option value="">{emptyOption}</option>
+          ) : (
+            <option value="" disabled>
+              {placeholder}
+            </option>
+          )}
           {options.map((opt) =>
             typeof opt === "string" ? (
               <option key={opt} value={opt}>

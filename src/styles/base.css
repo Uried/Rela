@@ -19,7 +19,7 @@ body {
   font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--text);
-  background: var(--cream);
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -67,12 +67,12 @@ a {
 }
 
 ::selection {
-  background: var(--plum);
-  color: var(--cream);
+  background: var(--brand);
+  color: var(--paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--plum);
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
   border-radius: 2px;
 }

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BRAND } from "../../data/brand";
 import { FOOTER_COLUMNS } from "../../data/navigation";
 import Logo from "../common/Logo";
 import "./Footer.css";
@@ -12,10 +13,7 @@ export default function Footer() {
         <div className="footer__grid">
           <div className="footer__brand">
             <Logo tone="light" />
-            <p className="footer__tagline">
-              La plateforme de mise en relation pour celles et ceux qui veulent
-              construire une vie commune.
-            </p>
+            <p className="footer__tagline">{BRAND.tagline}</p>
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
@@ -39,7 +37,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <p>© {year} Rela. Tous droits réservés.</p>
+          <p>© {year} {BRAND.name}. Tous droits réservés.</p>
           <p className="footer__notice">
             <span className="footer__age">18+</span>
             Plateforme réservée exclusivement aux personnes majeures.

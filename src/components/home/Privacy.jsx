@@ -1,4 +1,5 @@
 import { Lock, User, Unlock } from "lucide-react";
+import { BRAND } from "../../data/brand";
 import Reveal from "../common/Reveal";
 import "./Privacy.css";
 
@@ -9,7 +10,7 @@ export default function Privacy({ content }) {
     <section id={content.id} className="section privacy">
       <div className="container privacy__grid">
         <div className="privacy__copy">
-          <Reveal as="p" className="eyebrow eyebrow--sand">
+          <Reveal as="p" className="eyebrow eyebrow--accent-soft">
             {content.eyebrow}
           </Reveal>
           <Reveal as="h2" className="privacy__title" delay={0.08}>
@@ -37,6 +38,10 @@ export default function Privacy({ content }) {
               </Reveal>
             ))}
           </ul>
+
+          <Reveal as="p" className="privacy__disclaimer" delay={0.3}>
+            {content.disclaimer}
+          </Reveal>
         </div>
 
         <Reveal className="privacy__visual" delay={0.2} y={40}>
@@ -51,7 +56,7 @@ export default function Privacy({ content }) {
               </span>
               <div>
                 <p className="profile-card__name">{card.name}</p>
-                <p className="profile-card__meta">Membre Rela</p>
+                <p className="profile-card__meta">Membre {BRAND.name}</p>
               </div>
             </div>
 

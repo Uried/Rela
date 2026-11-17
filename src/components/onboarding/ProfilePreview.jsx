@@ -1,176 +1,176 @@
-import { useEffect } from "react";
 import {
   Briefcase,
-  Globe2,
+  Eye,
   GraduationCap,
-  HeartHandshake,
   Languages,
   Lock,
-  MapPin,
+  MapPinned,
+  ShieldCheck,
   User,
   X,
 } from "lucide-react";
 import { computeAge } from "../../utils/profileValidation";
 import "./onboarding.css";
 
+const has = (v) => v !== undefined && v !== null && String(v).trim() !== "";
+
+function Row({ label, value }) {
+  if (!has(value)) return null;
+  return (
+    <div className="pv-row">
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  );
+}
+
 export default function ProfilePreview({ data, onClose }) {
   const age = computeAge(data.birthDate);
-  const languages = data.langues.filter((l) => l.langue && l.niveau);
-  const diplomas = data.diplomes.filter((d) => d.intitule.trim());
-  const experiences = data.experiences.filter((e) => e.poste.trim());
-  const tags = [data.situationMatrimoniale, data.relationType, data.enfants]
-    .filter(Boolean)
-    .slice(0, 3);
-
-  useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
+  const tests = [
+    has(data.tcf) && `TCF : ${data.tcf}`,
+    has(data.tef) && `TEF : ${data.tef}`,
+    has(data.ielts) && `IELTS : ${data.ielts}`,
+  ].filter(Boolean);
+  const experiences = data.experiences
+    .filter((e) => e.poste)
+    .map((e) =>
+      [e.poste, e.organisation, e.periode].filter(has).join(" · "),
+    );
 
   return (
-    <div className="preview-overlay" onClick={onClose}>
-      <div
-        className="preview"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Aperçu de votre profil public"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          className="preview__close"
-          onClick={onClose}
-          aria-label="Fermer l'aperçu"
-        >
-          <X size={17} aria-hidden="true" />
-        </button>
+    <div className="pv-overlay" role="dialog" aria-modal="true" aria-label="Aperçu du profil public">
+      <div className="pv">
+        <header className="pv__top">
+          <p className="pv__badge">
+            <Eye size={14} aria-hidden="true" />
+            Aperçu public — ce que les autres membres verront
+          </p>
+          <button
+            type="button"
+            className="pv__close"
+            onClick={onClose}
+            aria-label="Fermer l'aperçu"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </header>
 
-        <p className="preview__label">Aperçu du profil public</p>
-
-        <div className="preview__photo">
-          {data.photo ? (
-            <img src={data.photo.dataUrl} alt="Votre photo de profil" />
-          ) : (
-            <span className="preview__photo-fallback">
-              <User size={34} strokeWidth={1.4} aria-hidden="true" />
+        <div className="pv__body">
+          <div className="pv__head">
+            <span className="pv__avatar">
+              <User size={30} strokeWidth={1.5} aria-hidden="true" />
             </span>
-          )}
-        </div>
-
-        <h3 className="preview__name">
-          {data.displayName || "Votre nom d'affichage"}
-          {age !== null && <span>, {age} ans</span>}
-        </h3>
-        <p className="preview__location">
-          <MapPin size={14} aria-hidden="true" />
-          {[data.ville, data.paysResidence].filter(Boolean).join(", ") ||
-            "Votre localisation"}
-        </p>
-
-        {tags.length > 0 && (
-          <ul className="preview__chips">
-            {tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
-        )}
-
-        {data.presentation.trim() && (
-          <div className="preview__section">
-            <h4>À propos</h4>
-            <p>{data.presentation}</p>
-          </div>
-        )}
-
-        <div className="preview__section">
-          <h4>
-            <GraduationCap size={14} aria-hidden="true" /> Formation
-          </h4>
-          <p>
-            {[data.niveauEtudes, data.domaineFormation]
-              .filter(Boolean)
-              .join(" — ") || "Non renseigné"}
-          </p>
-          {diplomas.length > 0 && (
-            <p className="preview__muted">
-              {diplomas.map((d) => d.intitule).join(" · ")}
-            </p>
-          )}
-        </div>
-
-        <div className="preview__section">
-          <h4>
-            <Briefcase size={14} aria-hidden="true" /> Parcours professionnel
-          </h4>
-          <p>
-            {[data.profession, data.domaineActivite]
-              .filter(Boolean)
-              .join(" — ") || "Non renseigné"}
-          </p>
-          {experiences.length > 0 && (
-            <p className="preview__muted">
-              {experiences
-                .map((e) =>
-                  [e.poste, e.organisation].filter(Boolean).join(", "),
-                )
-                .join(" · ")}
-            </p>
-          )}
-        </div>
-
-        {languages.length > 0 && (
-          <div className="preview__section">
-            <h4>
-              <Languages size={14} aria-hidden="true" /> Langues
-            </h4>
-            <ul className="preview__chips preview__chips--left">
-              {languages.map((l) => (
-                <li key={`${l.langue}-${l.niveau}`}>
-                  {l.langue} · {l.niveau}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {(data.destinations.length > 0 || data.mobiliteType) && (
-          <div className="preview__section">
-            <h4>
-              <Globe2 size={14} aria-hidden="true" /> Projet de mobilité
-            </h4>
-            {data.mobiliteType && <p>{data.mobiliteType}</p>}
-            {data.destinations.length > 0 && (
-              <p className="preview__muted">
-                Destinations : {data.destinations.join(", ")}
+            <div>
+              <p className="pv__name">
+                {has(data.pseudo) ? data.pseudo : "Votre pseudo"}
               </p>
+              <p className="pv__meta">
+                {age !== null && `${age} ans`}
+                {age !== null && has(data.sexe) && " · "}
+                {data.sexe}
+                {has(data.ville) && ` · ${data.ville}`}
+                {has(data.paysResidence) && `, ${data.paysResidence}`}
+              </p>
+              {data.relationTypes.length > 0 && (
+                <ul className="pv__chips">
+                  {data.relationTypes.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+
+          {has(data.presentation) && (
+            <p className="pv__presentation">{data.presentation}</p>
+          )}
+
+          <div className="pv__section">
+            <p className="pv__section-title">
+              <GraduationCap size={15} aria-hidden="true" />
+              Formation
+            </p>
+            <dl className="pv__grid">
+              <Row label="Niveau d'études" value={data.niveauEtudes} />
+              <Row label="Domaine" value={data.domaineFormation} />
+            </dl>
+          </div>
+
+          <div className="pv__section">
+            <p className="pv__section-title">
+              <Briefcase size={15} aria-hidden="true" />
+              Parcours professionnel
+            </p>
+            <dl className="pv__grid">
+              <Row
+                label="Domaine professionnel"
+                value={data.domaineProfessionnel}
+              />
+            </dl>
+            {experiences.length > 0 && (
+              <ul className="pv__list">
+                {experiences.map((e) => (
+                  <li key={e}>{e}</li>
+                ))}
+              </ul>
             )}
           </div>
-        )}
 
-        {data.interets.length > 0 && (
-          <div className="preview__section">
-            <h4>
-              <HeartHandshake size={14} aria-hidden="true" /> Centres d'intérêt
-            </h4>
-            <ul className="preview__chips preview__chips--left">
-              {data.interets.map((i) => (
-                <li key={i}>{i}</li>
-              ))}
+          <div className="pv__section">
+            <p className="pv__section-title">
+              <Languages size={15} aria-hidden="true" />
+              Langues
+            </p>
+            <dl className="pv__grid">
+              <Row label="Français" value={data.niveauFrancais} />
+              <Row label="Anglais" value={data.niveauAnglais} />
+            </dl>
+            {tests.length > 0 && (
+              <ul className="pv__chips pv__chips--soft">
+                {tests.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="pv__section pv__section--projet">
+            <p className="pv__section-title">
+              <MapPinned size={15} aria-hidden="true" />
+              Projet Canada
+            </p>
+            <dl className="pv__grid">
+              <Row label="Province envisagée" value={data.province} />
+              <Row label="Avancement" value={data.avancement} />
+            </dl>
+            {has(data.crs) && (
+              <p className="pv__crs">
+                Score CRS : {data.crs}
+                <span className="pv__crs-note">déclaré par le membre</span>
+              </p>
+            )}
+            {has(data.projetDescription) && (
+              <p className="pv__text">{data.projetDescription}</p>
+            )}
+          </div>
+
+          <div className="pv__private">
+            <p className="pv__private-title">
+              <ShieldCheck size={15} aria-hidden="true" />
+              Informations privées — jamais affichées
+            </p>
+            <ul className="pv__private-list">
+              <li>
+                <Lock size={13} aria-hidden="true" /> Numéro de téléphone
+              </li>
+              <li>
+                <Lock size={13} aria-hidden="true" /> Adresse e-mail
+              </li>
+              <li>
+                <Lock size={13} aria-hidden="true" /> Date de naissance exacte
+              </li>
             </ul>
           </div>
-        )}
-
-        <div className="preview__locked">
-          <Lock size={15} aria-hidden="true" />
-          <p>
-            <strong>Coordonnées masquées</strong>
-            <span>E-mail et téléphone — disponibles uniquement après déblocage</span>
-          </p>
         </div>
       </div>
     </div>

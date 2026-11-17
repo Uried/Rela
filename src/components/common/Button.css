@@ -37,12 +37,12 @@
 }
 
 .btn--primary {
-  background: var(--plum);
-  color: var(--cream);
+  background: var(--brand);
+  color: var(--paper);
 }
 
 .btn--primary:hover {
-  background: var(--plum-600);
+  background: var(--brand-700);
   transform: translateY(-1px);
   box-shadow: var(--shadow-card);
 }
@@ -54,8 +54,8 @@
 }
 
 .btn--secondary:hover {
-  border-color: var(--plum-400);
-  color: var(--plum);
+  border-color: var(--neutral-400);
+  color: var(--brand);
   background: var(--white);
   transform: translateY(-1px);
 }
@@ -66,28 +66,17 @@
 }
 
 .btn--ghost:hover {
-  color: var(--plum);
-}
-
-.btn--sand {
-  background: var(--sand);
-  color: var(--plum-950);
-}
-
-.btn--sand:hover {
-  background: var(--sand-300);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-card);
+  color: var(--brand);
 }
 
 .btn--outline-light {
   background: transparent;
-  border-color: rgb(251 249 244 / 0.55);
-  color: var(--cream);
+  border-color: rgb(255 255 255 / 0.55);
+  color: var(--paper);
 }
 
 .btn--outline-light:hover {
-  border-color: var(--cream);
-  background: rgb(251 249 244 / 0.1);
+  border-color: var(--paper);
+  background: rgb(255 255 255 / 0.1);
   transform: translateY(-1px);
 }

@@ -41,12 +41,12 @@
 .auth-form__forgot {
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--plum);
+  color: var(--brand);
   transition: color var(--dur) var(--ease);
 }
 
 .auth-form__forgot:hover {
-  color: var(--plum-600);
+  color: var(--neutral-500);
 }
 
 .auth-form__submit {
@@ -90,14 +90,109 @@
 
 .auth-consents__privacy a {
   font-weight: 600;
-  color: var(--plum);
+  color: var(--brand);
   text-decoration: underline;
-  text-decoration-color: var(--sand-600);
+  text-decoration-color: var(--brand-600);
   text-underline-offset: 3px;
 }
 
 .auth-consents__privacy a:hover {
-  color: var(--plum-600);
+  color: var(--neutral-500);
+}
+
+/* ── Groupes & partage des coordonnées ──────────────────── */
+
+.auth-group__title {
+  margin: 0.4rem 0 -0.15rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.auth-group__title--spaced {
+  margin-top: 1.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.auth-sharing {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1.4rem;
+  padding: 1.4rem 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-md);
+  background: var(--stone-100);
+}
+
+.auth-sharing__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.auth-sharing__title svg {
+  color: var(--brand);
+}
+
+.auth-sharing__text {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.auth-sharing__rules {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 0.3rem;
+}
+
+.auth-sharing__rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.auth-sharing__rules svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--brand);
+}
+
+.auth-sharing__grants-title {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.auth-sharing__grants {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+}
+
+.auth-sharing__note {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 /* ── Lien alternatif & état final ───────────────────────── */
@@ -113,12 +208,12 @@
 
 .auth-alt a {
   font-weight: 600;
-  color: var(--plum);
+  color: var(--brand);
   transition: color var(--dur) var(--ease);
 }
 
 .auth-alt a:hover {
-  color: var(--plum-600);
+  color: var(--neutral-500);
 }
 
 .auth-done {

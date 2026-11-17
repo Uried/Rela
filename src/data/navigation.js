@@ -1,8 +1,8 @@
 import { ROUTES } from "../routes/routes";
 
 export const NAV_LINKS = [
-  { label: "Philosophie", to: "/#philosophie" },
-  { label: "Parcours", to: "/#parcours" },
+  { label: "La plateforme", to: "/#philosophie" },
+  { label: "Découvrir", to: ROUTES.profiles },
   { label: "Fonctionnement", to: "/#fonctionnement" },
   { label: "Confidentialité", to: "/#confidentialite" },
 ];
@@ -11,17 +11,17 @@ export const FOOTER_COLUMNS = [
   {
     title: "Plateforme",
     links: [
-      { label: "Notre philosophie", to: "/#philosophie" },
-      { label: "Parcours & horizons", to: "/#parcours" },
-      { label: "Comment ça marche", to: "/#fonctionnement" },
-      { label: "Créer un compte", to: ROUTES.signup },
+      { label: "À propos", to: ROUTES.about },
+      { label: "Nous contacter", to: ROUTES.contact },
+      { label: "Questions fréquentes", to: ROUTES.faq },
     ],
   },
   {
-    title: "Aide",
+    title: "Compte",
     links: [
-      { label: "Nous contacter", to: ROUTES.contact },
-      { label: "Questions fréquentes", to: ROUTES.faq },
+      { label: "Mon espace", to: ROUTES.dashboard },
+      { label: "Se connecter", to: ROUTES.login },
+      { label: "Créer un compte", to: ROUTES.signup },
     ],
   },
   {

@@ -13,11 +13,15 @@ CSS personnalisé (pas de framework CSS), Lucide React, GSAP.
 
 ## Conventions
 
-- Couleurs et tokens : `src/styles/tokens.css` (prune `#493451`, sable `#D8C4A5`).
+- Couleurs et tokens : `src/styles/tokens.css` (rouge `#C51F32` `--brand`,
+  noir `#171717` `--ink`, surfaces blanches `--paper`/`--white`,
+  accent clair `--accent-soft` réservé aux fonds sombres).
 - Typographies : Fraunces Variable (titres) / Inter Variable (corps),
   importées dans `src/main.jsx` via Fontsource.
 - Contenus FR externalisés : `src/data/` — ne pas écrire de textes métier
   dans les composants.
+- Nom de marque : `src/data/brand.js` (`BRAND.name`) — source unique,
+  ne jamais écrire le nom en dur dans les textes.
 - Routes : constantes dans `src/routes/routes.js`, déclaration dans
   `src/routes/AppRoutes.jsx`. Les pages non construites utilisent
   `pages/Placeholder.jsx`.

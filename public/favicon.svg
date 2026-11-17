@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#493451"/>
-  <text x="29" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" font-style="italic" fill="#FBF9F4" text-anchor="middle">R</text>
-  <circle cx="47" cy="47" r="4.5" fill="#D8C4A5"/>
+  <rect width="64" height="64" rx="16" fill="#C51F32"/>
+  <text x="29" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" font-style="italic" fill="#FFFFFF" text-anchor="middle">D</text>
+  <circle cx="47" cy="47" r="4.5" fill="#FFFFFF"/>
 </svg>

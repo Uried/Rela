@@ -1,7 +1,7 @@
 .privacy {
   position: relative;
   overflow: hidden;
-  background: var(--plum-950);
+  background: var(--ink-950);
 }
 
 .privacy::before {
@@ -11,7 +11,7 @@
   right: -12rem;
   width: 34rem;
   height: 34rem;
-  border: 1px solid var(--plum-800);
+  border: 1px solid var(--ink-800);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -27,19 +27,29 @@
 .privacy__title {
   margin-top: 1.1rem;
   font-size: var(--fs-h2);
-  color: var(--cream);
+  color: var(--paper);
 }
 
 .privacy__title em {
   font-style: italic;
-  color: var(--sand);
+  color: var(--accent-soft);
 }
 
 .privacy__text {
   max-width: 32rem;
   margin-top: 1.35rem;
   line-height: 1.8;
-  color: var(--plum-200);
+  color: var(--neutral-200);
+}
+
+.privacy__disclaimer {
+  margin-top: 2.2rem;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--neutral-300);
+  border-left: 2px solid var(--brand);
+  padding-left: 1rem;
+  max-width: 30rem;
 }
 
 .privacy__points {
@@ -63,9 +73,9 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--plum-800);
+  border: 1px solid var(--ink-800);
   border-radius: 50%;
-  color: var(--sand);
+  color: var(--accent-soft);
 }
 
 .privacy__point-title {
@@ -73,14 +83,14 @@
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0;
-  color: var(--cream);
+  color: var(--paper);
 }
 
 .privacy__point-text {
   margin-top: 0.25rem;
   font-size: 0.87rem;
   line-height: 1.6;
-  color: var(--plum-200);
+  color: var(--neutral-200);
 }
 
 /* ── Fiche profil illustrative ──────────────────────────── */
@@ -94,7 +104,7 @@
   margin-inline: auto;
   padding: 1.7rem;
   border-radius: var(--radius-lg);
-  background: var(--cream);
+  background: var(--paper);
   box-shadow: var(--shadow-lift);
   transform: rotate(1.5deg);
 }
@@ -112,8 +122,8 @@
   width: 3.4rem;
   height: 3.4rem;
   border-radius: 1rem;
-  background: var(--plum-100);
-  color: var(--plum);
+  background: var(--brand-50);
+  color: var(--brand);
 }
 
 .profile-card__name {
@@ -173,7 +183,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--brand);
 }
 
 .profile-card__contact-row {
@@ -198,7 +208,7 @@
   font-size: 0.85rem;
   font-weight: 550;
   letter-spacing: 0.04em;
-  color: var(--plum-400);
+  color: var(--neutral-400);
   filter: blur(2.5px);
   user-select: none;
 }
@@ -211,10 +221,10 @@
   margin-top: 1.2rem;
   padding: 0.9rem;
   border-radius: 999px;
-  background: var(--plum);
+  background: var(--brand);
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--cream);
+  color: var(--paper);
 }
 
 .profile-card__note {

@@ -5,7 +5,7 @@
   font-size: 1.65rem;
   font-weight: 560;
   letter-spacing: -0.02em;
-  color: var(--plum);
+  color: var(--brand);
   line-height: 1;
 }
 
@@ -14,7 +14,7 @@
   height: 0.4rem;
   margin-left: 0.14rem;
   border-radius: 50%;
-  background: var(--sand);
+  background: var(--brand);
   align-self: flex-end;
   transform: translateY(-0.12rem);
   transition: transform var(--dur) var(--ease);
@@ -25,5 +25,5 @@
 }
 
 .logo--light {
-  color: var(--cream);
+  color: var(--paper);
 }

@@ -4,7 +4,7 @@
   align-items: center;
   min-height: 74vh;
   overflow: hidden;
-  color: var(--cream);
+  color: var(--paper);
 }
 
 .cta__media {
@@ -49,7 +49,7 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--sand);
+  color: var(--accent-soft);
 }
 
 .cta__eyebrow::before,
@@ -57,7 +57,7 @@
   content: "";
   width: 2.5rem;
   height: 1px;
-  background: var(--sand);
+  background: var(--accent-soft);
   opacity: 0.7;
 }
 
@@ -67,12 +67,12 @@
   font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.4rem);
   font-weight: 440;
   line-height: 1.06;
-  color: var(--cream);
+  color: var(--paper);
 }
 
 .cta__title em {
   font-style: italic;
-  color: var(--sand-300);
+  color: var(--brand-200);
 }
 
 .cta__text {
@@ -80,7 +80,7 @@
   margin-top: 1.4rem;
   font-size: var(--fs-lead);
   line-height: 1.65;
-  color: rgb(251 249 244 / 0.85);
+  color: rgb(255 255 255 / 0.85);
 }
 
 .cta__actions {
@@ -91,5 +91,5 @@
   margin-top: 1.4rem;
   font-size: var(--fs-small);
   letter-spacing: 0.04em;
-  color: rgb(251 249 244 / 0.65);
+  color: rgb(255 255 255 / 0.65);
 }

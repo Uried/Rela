@@ -1,5 +1,5 @@
 .philosophy {
-  background: var(--cream);
+  background: var(--paper);
 }
 
 .philosophy__grid {
@@ -17,7 +17,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid var(--sand-600);
+  border: 1px solid var(--brand-600);
   transform: translate(-1.3rem, 1.3rem);
   pointer-events: none;
 }
@@ -46,7 +46,7 @@
 
 .philosophy__title em {
   font-style: italic;
-  color: var(--plum-600);
+  color: var(--neutral-500);
 }
 
 .philosophy__text {
@@ -63,7 +63,7 @@
   font-size: 3.4em;
   font-weight: 500;
   line-height: 0.85;
-  color: var(--plum);
+  color: var(--brand);
 }
 
 .philosophy__sign {
@@ -71,7 +71,7 @@
   font-family: var(--font-display);
   font-size: 1.1rem;
   font-style: italic;
-  color: var(--plum);
+  color: var(--brand);
 }
 
 @media (max-width: 56rem) {

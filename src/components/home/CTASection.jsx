@@ -67,7 +67,7 @@ export default function CTASection({ content }) {
           {content.text}
         </Reveal>
         <Reveal className="cta__actions" delay={0.24}>
-          <Button to={content.button.to} variant="sand" size="lg">
+          <Button to={content.button.to} variant="primary" size="lg">
             {content.button.label}
             <ArrowRight size={18} aria-hidden="true" />
           </Button>

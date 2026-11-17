@@ -14,46 +14,24 @@ export function computeAge(dateString) {
 
 const req = (v) => (required(v) ? "" : STEP_ERRORS.required);
 
-function validateIdentite(d) {
+function validateGenerales(d) {
   const errors = {};
+  errors.pseudo = req(d.pseudo);
   const age = computeAge(d.birthDate);
   if (!d.birthDate) errors.birthDate = STEP_ERRORS.required;
   else if (age === null) errors.birthDate = STEP_ERRORS.dateInvalid;
   else if (age < 18) errors.birthDate = STEP_ERRORS.underage;
   errors.sexe = req(d.sexe);
-  errors.nationalite = req(d.nationalite);
   errors.paysResidence = req(d.paysResidence);
   errors.ville = req(d.ville);
-  return errors;
-}
-
-function validateSituation(d) {
-  const errors = {};
   errors.situationMatrimoniale = req(d.situationMatrimoniale);
-  errors.enfants = req(d.enfants);
-  if (!required(d.situationDescription)) {
-    errors.situationDescription = STEP_ERRORS.required;
-  } else if (d.situationDescription.trim().length < 30) {
-    errors.situationDescription = STEP_ERRORS.minLength(30);
-  }
-  if (!required(d.recherche)) errors.recherche = STEP_ERRORS.required;
-  else if (d.recherche.trim().length < 30) {
-    errors.recherche = STEP_ERRORS.minLength(30);
-  }
-  if (!required(d.vision)) errors.vision = STEP_ERRORS.required;
-  else if (d.vision.trim().length < 30) {
-    errors.vision = STEP_ERRORS.minLength(30);
-  }
   return errors;
 }
 
-function validateParcours(d) {
+function validateFormation(d) {
   const errors = {};
   errors.niveauEtudes = req(d.niveauEtudes);
   errors.domaineFormation = req(d.domaineFormation);
-  errors.situationPro = req(d.situationPro);
-  errors.profession = req(d.profession);
-  errors.domaineActivite = req(d.domaineActivite);
   if (
     d.diplomes.some(
       (e) => (e.intitule || e.etablissement || e.annee) && !e.intitule.trim(),
@@ -61,6 +39,12 @@ function validateParcours(d) {
   ) {
     errors.diplomes = "Indiquez l'intitulé de chaque diplôme ajouté.";
   }
+  return errors;
+}
+
+function validateProfessionnel(d) {
+  const errors = {};
+  errors.domaineProfessionnel = req(d.domaineProfessionnel);
   if (
     d.experiences.some(
       (e) => (e.poste || e.organisation || e.periode) && !e.poste.trim(),
@@ -71,36 +55,44 @@ function validateParcours(d) {
   return errors;
 }
 
-function validateMobilite(d) {
+function validateLangues(d) {
   const errors = {};
-  const started = d.langues.filter((l) => l.langue || l.niveau);
-  if (started.length === 0) {
-    errors.langues = STEP_ERRORS.minLanguages;
-  } else if (started.some((l) => !l.langue || !l.niveau)) {
-    errors.langues = "Complétez la langue et le niveau de chaque ligne.";
+  errors.niveauFrancais = req(d.niveauFrancais);
+  errors.niveauAnglais = req(d.niveauAnglais);
+  return errors;
+}
+
+function validateProjet(d) {
+  const errors = {};
+  errors.province = req(d.province);
+  errors.avancement = req(d.avancement);
+  if (required(d.crs)) {
+    const n = Number(d.crs);
+    if (!Number.isFinite(n) || n < 0 || n > 1200) {
+      errors.crs = STEP_ERRORS.crs;
+    }
   }
-  errors.mobiliteType = req(d.mobiliteType);
-  errors.mobiliteProgress = req(d.mobiliteProgress);
   return errors;
 }
 
 function validatePresentation(d) {
   const errors = {};
-  errors.displayName = req(d.displayName);
   if (!required(d.presentation)) errors.presentation = STEP_ERRORS.required;
-  else if (d.presentation.trim().length < 60) {
-    errors.presentation = STEP_ERRORS.minLength(60);
+  else if (d.presentation.trim().length < 40) {
+    errors.presentation = STEP_ERRORS.minLength(40);
   }
-  if (d.interets.length === 0) errors.interets = STEP_ERRORS.minInterests;
-  errors.relationType = req(d.relationType);
+  if (d.relationTypes.length === 0) {
+    errors.relationTypes = STEP_ERRORS.minRelations;
+  }
   return errors;
 }
 
 const VALIDATORS = [
-  validateIdentite,
-  validateSituation,
-  validateParcours,
-  validateMobilite,
+  validateGenerales,
+  validateFormation,
+  validateProfessionnel,
+  validateLangues,
+  validateProjet,
   validatePresentation,
   () => ({}),
 ];

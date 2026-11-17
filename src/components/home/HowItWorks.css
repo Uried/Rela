@@ -1,5 +1,5 @@
 .how {
-  background: var(--cream);
+  background: var(--paper);
 }
 
 .how__head {
@@ -13,7 +13,7 @@
 
 .how__title em {
   font-style: italic;
-  color: var(--plum-600);
+  color: var(--neutral-500);
 }
 
 .how__list {
@@ -35,7 +35,7 @@
 }
 
 .how-row:hover {
-  background: var(--sand-100);
+  background: var(--stone-100);
 }
 
 .how-row__num {
@@ -43,12 +43,12 @@
   font-size: clamp(3.2rem, 5vw, 4.6rem);
   font-weight: 300;
   line-height: 0.95;
-  color: var(--sand-600);
+  color: var(--brand-600);
   transition: color var(--dur) var(--ease);
 }
 
 .how-row:hover .how-row__num {
-  color: var(--plum);
+  color: var(--brand);
 }
 
 .how-row__title {
@@ -66,11 +66,11 @@
   display: inline-block;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  background: var(--sand-200);
+  background: var(--stone-200);
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--plum-950);
+  color: var(--ink-950);
   white-space: nowrap;
 }
 
@@ -97,7 +97,7 @@
 
 .how__note svg {
   flex-shrink: 0;
-  color: var(--sand-700);
+  color: var(--brand-700);
 }
 
 @media (max-width: 48rem) {

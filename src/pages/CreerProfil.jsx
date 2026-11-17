@@ -6,60 +6,56 @@ import Button from "../components/common/Button";
 import FormNotice from "../components/form/FormNotice";
 import WizardSidebar from "../components/onboarding/WizardSidebar";
 import ProfilePreview from "../components/onboarding/ProfilePreview";
-import StepIdentite from "../components/onboarding/steps/StepIdentite";
-import StepSituation from "../components/onboarding/steps/StepSituation";
-import StepParcours from "../components/onboarding/steps/StepParcours";
-import StepMobilite from "../components/onboarding/steps/StepMobilite";
+import StepGenerales from "../components/onboarding/steps/StepGenerales";
+import StepFormation from "../components/onboarding/steps/StepFormation";
+import StepProfessionnel from "../components/onboarding/steps/StepProfessionnel";
+import StepLangues from "../components/onboarding/steps/StepLangues";
+import StepProjet from "../components/onboarding/steps/StepProjet";
 import StepPresentation from "../components/onboarding/steps/StepPresentation";
-import StepPublication from "../components/onboarding/steps/StepPublication";
+import StepConfidentialite from "../components/onboarding/steps/StepConfidentialite";
 import { COMPLETION_TEXT, ONBOARDING_STEPS } from "../data/onboardingContent";
 import { ROUTES } from "../routes/routes";
 import { validateStep } from "../utils/profileValidation";
 import { cn } from "../utils/cn";
 
-const DRAFT_KEY = "rela.profileDraft";
+const DRAFT_KEY = "rela.profileDraft.v2";
 
 const INITIAL_DATA = {
+  pseudo: "",
   birthDate: "",
   sexe: "",
-  nationalite: "",
   paysResidence: "",
   ville: "",
   situationMatrimoniale: "",
-  enfants: "",
-  situationDescription: "",
-  recherche: "",
-  vision: "",
   niveauEtudes: "",
   domaineFormation: "",
   diplomes: [],
-  situationPro: "",
-  profession: "",
-  domaineActivite: "",
+  domaineProfessionnel: "",
   experiences: [],
-  langues: [{ langue: "", niveau: "" }],
-  destinations: [],
-  mobiliteType: "",
-  mobiliteProgress: "",
-  mobiliteDescription: "",
-  displayName: "",
+  niveauFrancais: "",
+  niveauAnglais: "",
+  tcf: "",
+  tef: "",
+  ielts: "",
+  province: "",
+  avancement: "",
+  projetDescription: "",
+  crs: "",
   presentation: "",
-  interets: [],
-  valeurs: [],
-  attentes: "",
-  relationType: "",
-  photo: null,
-  consentPublish: false,
-  consentShare: false,
+  relationTypes: [],
+  consentGrants: { phone: false, email: false, other: false },
+  consentHistory: [],
+  profileVisible: true,
 };
 
 const STEP_COMPONENTS = [
-  StepIdentite,
-  StepSituation,
-  StepParcours,
-  StepMobilite,
+  StepGenerales,
+  StepFormation,
+  StepProfessionnel,
+  StepLangues,
+  StepProjet,
   StepPresentation,
-  StepPublication,
+  StepConfidentialite,
 ];
 
 function loadDraft() {
@@ -109,7 +105,7 @@ export default function CreerProfil() {
 
   const goNext = () => {
     if (isLast) {
-      setFinished({ published: data.consentPublish });
+      setFinished(true);
       scrollTop();
       return;
     }
@@ -182,17 +178,8 @@ export default function CreerProfil() {
 
       {finished ? (
         <main className="ob-done">
-          <FormNotice
-            variant="success"
-            title={
-              finished.published
-                ? COMPLETION_TEXT.publishedTitle
-                : COMPLETION_TEXT.draftTitle
-            }
-          >
-            {finished.published
-              ? COMPLETION_TEXT.publishedText
-              : COMPLETION_TEXT.draftText}
+          <FormNotice variant="success" title={COMPLETION_TEXT.title}>
+            {COMPLETION_TEXT.text}
           </FormNotice>
           <div className="ob-done__actions">
             <Button onClick={() => setPreviewOpen(true)}>
@@ -240,11 +227,7 @@ export default function CreerProfil() {
                 </Button>
               )}
               <Button onClick={goNext}>
-                {isLast
-                  ? data.consentPublish
-                    ? "Publier mon profil"
-                    : "Enregistrer en brouillon"
-                  : "Continuer"}
+                {isLast ? "Enregistrer mon profil" : "Continuer"}
                 <ArrowRight size={16} aria-hidden="true" />
               </Button>
             </nav>

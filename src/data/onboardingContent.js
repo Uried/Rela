@@ -1,44 +1,54 @@
 import {
+  Briefcase,
   FileText,
-  Globe2,
   GraduationCap,
-  HeartHandshake,
+  Languages,
+  MapPinned,
   ShieldCheck,
   User,
 } from "lucide-react";
+import { BRAND } from "./brand";
 
 export const ONBOARDING_STEPS = [
   {
-    id: "identite",
-    title: "Informations personnelles",
-    short: "Identité",
+    id: "generales",
+    title: "Informations générales",
+    short: "Général",
     icon: User,
     heading: "Commençons par vous",
-    sub: "Ces informations nous aident à vous situer. Votre âge est calculé automatiquement — la plateforme est réservée aux personnes majeures.",
+    sub: "Votre pseudo sera votre identité publique sur la plateforme. Votre âge est calculé automatiquement — la plateforme est réservée aux personnes majeures.",
   },
   {
-    id: "situation",
-    title: "Situation & recherche",
-    short: "Situation",
-    icon: HeartHandshake,
-    heading: "Votre situation, votre recherche",
-    sub: "Présentez votre situation actuelle et ce que vous cherchez à construire. Soyez aussi sincère que possible.",
-  },
-  {
-    id: "parcours",
-    title: "Formation & parcours",
-    short: "Parcours",
+    id: "formation",
+    title: "Formation & études",
+    short: "Études",
     icon: GraduationCap,
-    heading: "Votre parcours",
-    sub: "Formation et expériences professionnelles : le concret d'un chemin de vie.",
+    heading: "Votre formation",
+    sub: "Niveau d'études, domaine et diplômes : le socle académique de votre parcours.",
   },
   {
-    id: "mobilite",
-    title: "Langues & mobilité",
-    short: "Horizons",
-    icon: Globe2,
-    heading: "Vos langues et vos horizons",
-    sub: "Les langues que vous parlez et le projet de mobilité que vous envisagez, s'il existe.",
+    id: "professionnel",
+    title: "Parcours professionnel",
+    short: "Professionnel",
+    icon: Briefcase,
+    heading: "Votre parcours professionnel",
+    sub: "Votre domaine d'activité et vos expériences, présentés de manière structurée.",
+  },
+  {
+    id: "langues",
+    title: "Compétences linguistiques",
+    short: "Langues",
+    icon: Languages,
+    heading: "Français & anglais",
+    sub: "Les deux langues officielles du Canada, plus vos résultats de tests si vous en avez passé — ils restent facultatifs et déclaratifs.",
+  },
+  {
+    id: "projet",
+    title: "Projet Canada",
+    short: "Projet Canada",
+    icon: MapPinned,
+    heading: "Votre projet Canada",
+    sub: "La dimension centrale de votre profil : la province que vous envisagez et l'avancement réel de votre projet.",
   },
   {
     id: "presentation",
@@ -46,15 +56,15 @@ export const ONBOARDING_STEPS = [
     short: "Présentation",
     icon: FileText,
     heading: "Présentez-vous",
-    sub: "Quelques lignes pour raconter qui vous êtes au-delà des cases à cocher.",
+    sub: "Quelques lignes pour raconter qui vous êtes et le type de mise en relation que vous recherchez.",
   },
   {
-    id: "publication",
-    title: "Confidentialité & publication",
-    short: "Publication",
+    id: "confidentialite",
+    title: "Confidentialité & visibilité",
+    short: "Confidentialité",
     icon: ShieldCheck,
-    heading: "Ce que les autres verront",
-    sub: "Relisez ce qui sera public, choisissez ce que vous partagez — vos coordonnées restent toujours privées.",
+    heading: "Ce qui reste privé",
+    sub: "Vos coordonnées ne sont jamais publiques. Choisissez précisément ce que vous autorisez à partager, et vérifiez l'aperçu de votre profil.",
   },
 ];
 
@@ -68,13 +78,6 @@ export const MARITAL_STATUS = [
   "Union libre terminée",
 ];
 
-export const CHILDREN_OPTIONS = [
-  "Aucun enfant",
-  "1 enfant",
-  "2 enfants",
-  "3 enfants et plus",
-];
-
 export const STUDY_LEVELS = [
   "Secondaire",
   "Baccalauréat",
@@ -86,88 +89,42 @@ export const STUDY_LEVELS = [
   "Autre",
 ];
 
-export const JOB_STATUS = [
-  "En activité salariée",
-  "Entrepreneur·e / Indépendant·e",
-  "En recherche d'emploi",
-  "Étudiant·e",
-  "Retraité·e",
-  "Autre situation",
-];
-
-export const LANGUAGES = [
-  "Français",
-  "Anglais",
-  "Espagnol",
-  "Portugais",
-  "Arabe",
-  "Allemand",
-  "Italien",
-  "Lingala",
-  "Wolof",
-  "Bambara",
-  "Dioula",
-  "Autre",
-];
-
-export const LANGUAGE_LEVELS = [
-  "Notions",
+export const LANGUAGE_SELF_LEVELS = [
+  "Débutant",
   "Intermédiaire",
-  "Courant",
-  "Bilingue / Langue maternelle",
+  "Courant / avancé",
+  "Langue maternelle",
 ];
 
-export const MOBILITY_TYPES = [
-  "Vie commune sur place",
-  "Regroupement / vie à deux à l'étranger",
-  "Travail ou carrière",
-  "Études",
-  "Nouvelle vie, pays ouvert",
-  "Pas de projet particulier",
+export const PROVINCES = [
+  "Québec",
+  "Ontario",
+  "Colombie-Britannique",
+  "Alberta",
+  "Manitoba",
+  "Saskatchewan",
+  "Nouvelle-Écosse",
+  "Nouveau-Brunswick",
+  "Île-du-Prince-Édouard",
+  "Terre-Neuve-et-Labrador",
+  "Je ne sais pas encore",
 ];
 
-export const MOBILITY_PROGRESS = [
-  "Simple envie, rien de commencé",
-  "Réflexion en cours",
-  "Démarches entamées",
-  "Projet confirmé",
-  "Déjà installé·e à l'étranger",
-];
-
-export const INTERESTS = [
-  "Lecture",
-  "Voyages",
-  "Cuisine",
-  "Sport",
-  "Musique",
-  "Cinéma & séries",
-  "Nature & plein air",
-  "Art & culture",
-  "Bénévolat",
-  "Famille",
-  "Foi & spiritualité",
-  "Entrepreneuriat",
-];
-
-export const VALUES = [
-  "Honnêteté",
-  "Fidélité",
-  "Respect",
-  "Famille",
-  "Foi",
-  "Ambition",
-  "Simplicité",
-  "Engagement",
-  "Ouverture d'esprit",
-  "Stabilité",
+export const CANADA_PROGRESS = [
+  "Simple intention, rien d'entamé",
+  "Je me renseigne sur les programmes",
+  "Préparation des tests linguistiques",
+  "Profil Entrée express créé",
+  "Invitation à présenter une demande (ITA) reçue",
+  "Démarche administrative en cours",
+  "Déjà installé·e au Canada",
 ];
 
 export const RELATION_TYPES = [
-  "Conjoint de fait / vie commune",
-  "Union civile",
-  "Mariage",
-  "PACS",
-  "À construire ensemble",
+  "Relation amoureuse / vie commune",
+  "Entraide et amitiés",
+  "Réseau professionnel",
+  "Échange d'expériences sur les démarches",
 ];
 
 export const COUNTRIES = [
@@ -208,43 +165,57 @@ export const COUNTRIES = [
   "Autre",
 ];
 
-export const CONSENTS = {
-  intro:
-    "Avant de publier, relisez ces engagements : ils définissent ce que les autres membres verront — et ce qui restera toujours privé.",
-  privacyPoints: [
-    "Votre adresse e-mail et votre numéro de téléphone n'apparaissent jamais sur votre profil public.",
-    "Seules les informations de présentation que vous venez de renseigner seront affichées.",
-    "Vos coordonnées ne sont communiquées à un membre qu'après un déblocage payant, selon le mécanisme prévu par la plateforme.",
-    "Vous pouvez retirer ou modifier votre profil à tout moment.",
-  ],
-  publish: {
-    label:
-      "J'autorise Rela à publier mon profil et à le présenter aux autres membres de la plateforme.",
-    note: "Requis pour rendre votre profil visible.",
+export const CONTACT_GRANTS = [
+  {
+    key: "phone",
+    label: "Numéro de téléphone",
+    text: "Autoriser la transmission de votre numéro à un membre ayant confirmé une demande payante de vos coordonnées.",
   },
-  share: {
-    label:
-      "Je consens à ce que mes coordonnées (e-mail et téléphone) soient communiquées à un membre ayant débloqué le contact, conformément au mécanisme de la plateforme.",
-    note: "Requis pour permettre le déblocage de vos coordonnées.",
+  {
+    key: "email",
+    label: "Adresse e-mail",
+    text: "Autoriser la transmission de votre adresse e-mail dans le même cadre.",
   },
-  mobilityNote:
-    "Un projet de mobilité est une dimension possible de votre parcours. Rela est une plateforme de mise en relation : elle ne garantit aucun visa, ni aucun résultat migratoire.",
+  {
+    key: "other",
+    label: "Autre coordonnée",
+    text: "Autoriser la transmission d'une autre coordonnée que vous auriez renseignée (messagerie, réseau social…).",
+  },
+];
+
+export const PRIVACY_INFO = {
+  title: "Informations privées",
+  note: "Votre numéro de téléphone, votre adresse e-mail et votre date de naissance exacte ne figurent jamais dans les cartes de profil, les résultats de recherche ou les pages publiques. Elles restent accessibles uniquement aux administrateurs autorisés et au mécanisme de traitement des demandes de coordonnées.",
+  withdrawal:
+    "Retirer une autorisation bloque les futures transmissions de cette coordonnée. Les communications déjà effectuées ne sont pas effacées rétroactivement.",
+  historyLabel:
+    "Historique des changements de consentement — données de démonstration stockées localement, non envoyées au serveur.",
+  visibility:
+    "Le masquage temporaire de profil est prévu par la plateforme. Cette bascule illustre le mécanisme : elle n'est pas encore connectée au serveur.",
 };
+
+export const DEMO_HISTORY = [
+  {
+    at: "12/11/2026 · 09:41",
+    action: "Partage du numéro de téléphone activé",
+  },
+  {
+    at: "12/11/2026 · 09:42",
+    action: "Partage de l'adresse e-mail désactivé",
+  },
+];
 
 export const STEP_ERRORS = {
   required: "Ce champ est obligatoire.",
-  underage: "Vous devez être majeur·e pour utiliser Rela.",
+  underage: `Vous devez avoir au moins 18 ans pour utiliser ${BRAND.name}.`,
   dateInvalid: "Saisissez une date de naissance valide.",
-  minLanguages: "Ajoutez au moins une langue que vous parlez.",
-  minInterests: "Sélectionnez au moins un centre d'intérêt.",
   minLength: (n) => `Écrivez au moins ${n} caractères.`,
+  minRelations: "Sélectionnez au moins un type de mise en relation.",
+  crs: "Indiquez un score CRS valide (0 à 1200).",
 };
 
 export const COMPLETION_TEXT = {
-  publishedTitle: "Profil enregistré — démonstration",
-  publishedText:
-    "Votre profil est complet et vos consentements sont enregistrés côté navigateur. La publication réelle interviendra lorsque le serveur sera raccordé : aucune donnée n'a quitté votre appareil.",
-  draftTitle: "Brouillon enregistré — démonstration",
-  draftText:
-    "Votre profil est conservé en brouillon sur cet appareil et n'est présenté comme publiquement visible à personne. Vous pourrez le publier lorsque le serveur sera raccordé.",
+  title: "Profil enregistré — démonstration",
+  text: `Votre profil est complet et vos choix sont conservés sur cet appareil. La publication réelle et la visibilité auprès des autres membres interviendront lorsque le serveur sera raccordé : aucune donnée n'a quitté votre navigateur.`,
+  mobilityNote: `${BRAND.name} est une plateforme de mise en relation : elle ne garantit aucun visa, ni aucun résultat migratoire.`,
 };

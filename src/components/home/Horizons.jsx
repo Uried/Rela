@@ -28,7 +28,7 @@ export default function Horizons({ content }) {
                 className={`horizon-slot horizon-slot--${area}`}
                 delay={i * 0.08}
               >
-                <article className={cn("horizon", featured && "horizon--plum")}>
+                <article className={cn("horizon", featured && "horizon--brand")}>
                   <span className="horizon__index" aria-hidden="true">
                     {index}
                   </span>

@@ -46,13 +46,13 @@
 }
 
 .field__control input:hover {
-  border-color: var(--plum-200);
+  border-color: var(--neutral-200);
 }
 
 .field__control input:focus {
-  border-color: var(--plum);
+  border-color: var(--brand);
   outline: none;
-  box-shadow: 0 0 0 3px rgb(73 52 81 / 0.12);
+  box-shadow: 0 0 0 3px rgb(197 31 50 / 0.12);
 }
 
 .field--error .field__control input {
@@ -92,8 +92,8 @@
 }
 
 .field__eye:hover {
-  color: var(--plum);
-  background: var(--plum-100);
+  color: var(--brand);
+  background: var(--brand-50);
 }
 
 .field--valid .field__eye ~ .field__check {
@@ -180,20 +180,20 @@
   border: 1.5px solid var(--line-strong);
   border-radius: 0.3rem;
   background: var(--white);
-  color: var(--sand-100);
+  color: var(--stone-100);
   transition:
     background-color var(--dur) var(--ease),
     border-color var(--dur) var(--ease);
 }
 
 .check__input:checked + .check__box {
-  border-color: var(--plum);
-  background: var(--plum);
-  color: var(--sand);
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--white);
 }
 
 .check__input:focus-visible + .check__box {
-  outline: 2px solid var(--plum);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -209,15 +209,15 @@
 
 .check__text a {
   font-weight: 600;
-  color: var(--plum);
+  color: var(--brand);
   text-decoration: underline;
-  text-decoration-color: var(--sand-600);
+  text-decoration-color: var(--brand-600);
   text-underline-offset: 3px;
   transition: color var(--dur) var(--ease);
 }
 
 .check__text a:hover {
-  color: var(--plum-600);
+  color: var(--neutral-500);
 }
 
 .check__text .opt {
@@ -265,12 +265,12 @@
 }
 
 .notice--info {
-  border-color: rgb(73 52 81 / 0.25);
-  background: var(--plum-100);
+  border-color: rgb(197 31 50 / 0.25);
+  background: var(--brand-50);
 }
 
 .notice--info svg {
-  color: var(--plum);
+  color: var(--brand);
 }
 
 .notice--error {
@@ -304,13 +304,13 @@
 }
 
 .field__control select:hover {
-  border-color: var(--plum-200);
+  border-color: var(--neutral-200);
 }
 
 .field__control select:focus {
-  border-color: var(--plum);
+  border-color: var(--brand);
   outline: none;
-  box-shadow: 0 0 0 3px rgb(73 52 81 / 0.12);
+  box-shadow: 0 0 0 3px rgb(197 31 50 / 0.12);
 }
 
 .field__chevron {
@@ -339,13 +339,13 @@
 }
 
 .field__control textarea:hover {
-  border-color: var(--plum-200);
+  border-color: var(--neutral-200);
 }
 
 .field__control textarea:focus {
-  border-color: var(--plum);
+  border-color: var(--brand);
   outline: none;
-  box-shadow: 0 0 0 3px rgb(73 52 81 / 0.12);
+  box-shadow: 0 0 0 3px rgb(197 31 50 / 0.12);
 }
 
 .field__foot {
@@ -400,19 +400,19 @@
 }
 
 .chip:hover {
-  border-color: var(--plum-200);
+  border-color: var(--neutral-200);
   transform: translateY(-1px);
 }
 
 .chip--active {
-  border-color: var(--plum);
-  background: var(--plum);
-  color: var(--cream);
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--paper);
 }
 
 .chip--active:hover {
-  border-color: var(--plum-600);
-  background: var(--plum-600);
+  border-color: var(--brand-700);
+  background: var(--brand-700);
 }
 
 /* ── Photo de profil ────────────────────────────────────── */
@@ -436,8 +436,8 @@
 
 .photo__drop:hover,
 .photo__drop--dragging {
-  border-color: var(--plum-400);
-  background: var(--plum-100);
+  border-color: var(--neutral-400);
+  background: var(--brand-50);
 }
 
 .photo__drop-icon {
@@ -447,8 +447,8 @@
   height: 3rem;
   margin-bottom: 0.4rem;
   border-radius: 50%;
-  background: var(--sand-200);
-  color: var(--plum);
+  background: var(--stone-200);
+  color: var(--brand);
 }
 
 .photo__drop-title {
@@ -510,7 +510,7 @@
   background: transparent;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--plum);
+  color: var(--brand);
   cursor: pointer;
 }
 

@@ -22,8 +22,8 @@
   height: 3.25rem;
   margin-bottom: 1.5rem;
   border-radius: 50%;
-  background: var(--plum-100);
-  color: var(--plum);
+  background: var(--brand-50);
+  color: var(--brand);
 }
 
 .status-page__title {

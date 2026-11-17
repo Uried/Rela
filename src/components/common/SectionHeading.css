@@ -18,9 +18,9 @@
 }
 
 .section-heading--light h2 {
-  color: var(--cream);
+  color: var(--paper);
 }
 
 .section-heading--light .section-heading__lead {
-  color: var(--plum-200);
+  color: var(--neutral-200);
 }

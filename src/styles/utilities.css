@@ -12,11 +12,11 @@
   font-weight: 600;
   letter-spacing: 0.19em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--brand);
 }
 
-.eyebrow--sand {
-  color: var(--sand);
+.eyebrow--accent-soft {
+  color: var(--accent-soft);
 }
 
 .lead {

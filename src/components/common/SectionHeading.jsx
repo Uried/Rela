@@ -20,7 +20,7 @@ export default function SectionHeading({
       )}
     >
       {eyebrow && (
-        <Reveal as="p" className={cn("eyebrow", tone === "light" && "eyebrow--sand")}>
+        <Reveal as="p" className={cn("eyebrow", tone === "light" && "eyebrow--accent-soft")}>
           {eyebrow}
         </Reveal>
       )}

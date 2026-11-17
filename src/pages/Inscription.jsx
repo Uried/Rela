@@ -1,14 +1,23 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { LoaderCircle } from "lucide-react";
+import { Check, LoaderCircle, Lock } from "lucide-react";
 import TextField from "../components/form/TextField";
+import SelectField from "../components/form/SelectField";
+import ChipGroup from "../components/form/ChipGroup";
 import PasswordField from "../components/form/PasswordField";
 import PasswordRequirements from "../components/form/PasswordRequirements";
 import CheckboxField from "../components/form/CheckboxField";
 import FormNotice from "../components/form/FormNotice";
 import Button from "../components/common/Button";
-import { FIELD_ERRORS, SIGNUP_FORM } from "../data/authContent";
+import { FIELD_ERRORS, SHARING, SIGNUP_FORM } from "../data/authContent";
+import { BRAND } from "../data/brand";
+import {
+  COUNTRIES,
+  MARITAL_STATUS,
+  SEXES,
+} from "../data/onboardingContent";
 import { ROUTES } from "../routes/routes";
+import { computeAge } from "../utils/profileValidation";
 import {
   isEmail,
   isPasswordValid,
@@ -20,20 +29,45 @@ import "./auth.css";
 const EMPTY = {
   prenom: "",
   nom: "",
+  pseudo: "",
   email: "",
   telephone: "",
+  birthDate: "",
+  sexe: "",
+  paysResidence: "",
+  ville: "",
+  situationMatrimoniale: "",
   password: "",
   confirm: "",
 };
 
-function validate(values, cgu) {
+const EMPTY_GRANTS = { phone: false, email: false, other: false };
+
+function validate(values, cgu, understood) {
   const errors = {};
   if (!required(values.prenom)) errors.prenom = FIELD_ERRORS.required;
   if (!required(values.nom)) errors.nom = FIELD_ERRORS.required;
+  if (!required(values.pseudo)) errors.pseudo = FIELD_ERRORS.required;
   if (!required(values.email)) errors.email = FIELD_ERRORS.required;
   else if (!isEmail(values.email)) errors.email = FIELD_ERRORS.email;
-  if (values.telephone.trim() !== "" && !isPhone(values.telephone)) {
+  if (!required(values.telephone)) errors.telephone = FIELD_ERRORS.required;
+  else if (!isPhone(values.telephone)) {
     errors.telephone = FIELD_ERRORS.phone;
+  }
+  if (!required(values.birthDate)) {
+    errors.birthDate = FIELD_ERRORS.required;
+  } else {
+    const age = computeAge(values.birthDate);
+    if (age === null) errors.birthDate = FIELD_ERRORS.dateInvalid;
+    else if (age < 18) errors.birthDate = FIELD_ERRORS.underage;
+  }
+  if (!required(values.sexe)) errors.sexe = FIELD_ERRORS.required;
+  if (!required(values.paysResidence)) {
+    errors.paysResidence = FIELD_ERRORS.required;
+  }
+  if (!required(values.ville)) errors.ville = FIELD_ERRORS.required;
+  if (!required(values.situationMatrimoniale)) {
+    errors.situationMatrimoniale = FIELD_ERRORS.required;
   }
   if (!required(values.password)) errors.password = FIELD_ERRORS.required;
   else if (!isPasswordValid(values.password)) {
@@ -43,6 +77,7 @@ function validate(values, cgu) {
   else if (values.confirm !== values.password) {
     errors.confirm = FIELD_ERRORS.confirm;
   }
+  if (!understood) errors.understood = FIELD_ERRORS.understood;
   if (!cgu) errors.cgu = FIELD_ERRORS.cgu;
   return errors;
 }
@@ -51,30 +86,32 @@ export default function Inscription() {
   const [values, setValues] = useState(EMPTY);
   const [touched, setTouched] = useState({});
   const [cgu, setCgu] = useState(false);
-  const [publish, setPublish] = useState(false);
-  const [cguTouched, setCguTouched] = useState(false);
+  const [understood, setUnderstood] = useState(false);
+  const [grants, setGrants] = useState(EMPTY_GRANTS);
+  const [consentTouched, setConsentTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  const errors = useMemo(() => validate(values, cgu), [values, cgu]);
+  const errors = useMemo(
+    () => validate(values, cgu, understood),
+    [values, cgu, understood],
+  );
   const hasErrors = Object.keys(errors).length > 0;
+  const age = computeAge(values.birthDate);
 
   const setField = (name) => (e) =>
     setValues((v) => ({ ...v, [name]: e.target.value }));
   const touch = (name) => () =>
     setTouched((t) => ({ ...t, [name]: true }));
+  const setGrant = (key) => (e) =>
+    setGrants((g) => ({ ...g, [key]: e.target.checked }));
 
   const onSubmit = (e) => {
     e.preventDefault();
-    setTouched({
-      prenom: true,
-      nom: true,
-      email: true,
-      telephone: true,
-      password: true,
-      confirm: true,
-    });
-    setCguTouched(true);
+    setTouched(
+      Object.fromEntries(Object.keys(EMPTY).map((k) => [k, true])),
+    );
+    setConsentTouched(true);
     if (hasErrors) return;
     setSubmitting(true);
     window.setTimeout(() => {
@@ -104,6 +141,10 @@ export default function Inscription() {
         </div>
       ) : (
         <form className="auth-form" onSubmit={onSubmit} noValidate>
+          <p className="auth-group__title">
+            {SIGNUP_FORM.groups.account}
+          </p>
+
           <div className="auth-form__row">
             <TextField
               id="prenom"
@@ -132,6 +173,20 @@ export default function Inscription() {
           </div>
 
           <TextField
+            id="pseudo"
+            label="Pseudo"
+            required
+            value={values.pseudo}
+            onChange={setField("pseudo")}
+            onBlur={touch("pseudo")}
+            error={errors.pseudo}
+            touched={touched.pseudo}
+            autoComplete="nickname"
+            hint="Nom d'affichage visible par les autres membres."
+            placeholder="Ex. : Awa D."
+          />
+
+          <TextField
             id="email"
             label="Adresse e-mail"
             type="email"
@@ -143,20 +198,6 @@ export default function Inscription() {
             touched={touched.email}
             autoComplete="email"
             placeholder="vous@exemple.com"
-          />
-
-          <TextField
-            id="telephone"
-            label="Numéro de téléphone"
-            type="tel"
-            optional
-            value={values.telephone}
-            onChange={setField("telephone")}
-            onBlur={touch("telephone")}
-            error={errors.telephone}
-            touched={touched.telephone}
-            autoComplete="tel"
-            placeholder="+225 07 00 00 00 00"
           />
 
           <div className="auth-form__password">
@@ -188,22 +229,173 @@ export default function Inscription() {
             placeholder="••••••••"
           />
 
+          <p className="auth-group__title auth-group__title--spaced">
+            {SIGNUP_FORM.groups.personal}
+          </p>
+
+          <TextField
+            id="birthDate"
+            label="Date de naissance"
+            type="date"
+            required
+            value={values.birthDate}
+            onChange={setField("birthDate")}
+            onBlur={touch("birthDate")}
+            error={errors.birthDate}
+            touched={touched.birthDate}
+            autoComplete="bday"
+            hint={
+              age !== null && age >= 18
+                ? `Âge calculé : ${age} ans — jamais affiché publiquement.`
+                : SIGNUP_FORM.birthHint
+            }
+          />
+
+          <ChipGroup
+            id="sexe"
+            label="Sexe"
+            required
+            multiple={false}
+            options={SEXES}
+            value={values.sexe}
+            onChange={(v) => {
+              setValues((s) => ({ ...s, sexe: v }));
+              touch("sexe")();
+            }}
+            error={errors.sexe}
+            touched={touched.sexe}
+          />
+
+          <div className="auth-form__row">
+            <SelectField
+              id="paysResidence"
+              label="Pays de résidence"
+              required
+              value={values.paysResidence}
+              onChange={setField("paysResidence")}
+              onBlur={touch("paysResidence")}
+              error={errors.paysResidence}
+              touched={touched.paysResidence}
+              options={COUNTRIES}
+            />
+            <TextField
+              id="ville"
+              label="Ville de résidence"
+              required
+              value={values.ville}
+              onChange={setField("ville")}
+              onBlur={touch("ville")}
+              error={errors.ville}
+              touched={touched.ville}
+              autoComplete="address-level2"
+              placeholder="Ex. : Abidjan"
+            />
+          </div>
+
+          <TextField
+            id="telephone"
+            label="Numéro de téléphone"
+            type="tel"
+            required
+            value={values.telephone}
+            onChange={setField("telephone")}
+            onBlur={touch("telephone")}
+            error={errors.telephone}
+            touched={touched.telephone}
+            autoComplete="tel"
+            placeholder="+225 07 00 00 00 00"
+          />
+
+          <SelectField
+            id="situationMatrimoniale"
+            label="Situation matrimoniale"
+            required
+            value={values.situationMatrimoniale}
+            onChange={setField("situationMatrimoniale")}
+            onBlur={touch("situationMatrimoniale")}
+            error={errors.situationMatrimoniale}
+            touched={touched.situationMatrimoniale}
+            options={MARITAL_STATUS}
+          />
+
+          <section
+            className="auth-sharing"
+            aria-labelledby="sharing-title"
+          >
+            <p className="auth-sharing__title" id="sharing-title">
+              <Lock size={15} aria-hidden="true" />
+              {SHARING.title}
+            </p>
+
+            {SHARING.intro.map((p) => (
+              <p key={p.slice(0, 24)} className="auth-sharing__text">
+                {p}
+              </p>
+            ))}
+
+            <ul className="auth-sharing__rules">
+              {SHARING.rules.map((rule) => (
+                <li key={rule}>
+                  <Check size={14} strokeWidth={2.4} aria-hidden="true" />
+                  {rule}
+                </li>
+              ))}
+            </ul>
+
+            <p className="auth-sharing__grants-title">
+              {SHARING.grantsTitle}
+            </p>
+            <div className="auth-sharing__grants">
+              {SHARING.grants.map((grant) => (
+                <CheckboxField
+                  key={grant.key}
+                  id={`grant-${grant.key}`}
+                  checked={grants[grant.key]}
+                  onChange={setGrant(grant.key)}
+                >
+                  {grant.label}
+                  {grant.hint && (
+                    <span className="opt"> {grant.hint}</span>
+                  )}
+                </CheckboxField>
+              ))}
+            </div>
+
+            <CheckboxField
+              id="understood"
+              checked={understood}
+              onChange={(e) => {
+                setUnderstood(e.target.checked);
+                setConsentTouched(true);
+              }}
+              error={errors.understood}
+              touched={consentTouched}
+            >
+              {SHARING.understoodLabel}
+            </CheckboxField>
+
+            <p className="auth-sharing__note">{SHARING.revokeNote}</p>
+            <p className="auth-consents__privacy">
+              <Link to={ROUTES.privacy}>{SHARING.privacyLink}</Link>
+            </p>
+          </section>
+
           <div className="auth-consents">
             <CheckboxField
               id="cgu"
               checked={cgu}
               onChange={(e) => {
                 setCgu(e.target.checked);
-                setCguTouched(true);
+                setConsentTouched(true);
               }}
               error={errors.cgu}
-              touched={cguTouched}
+              touched={consentTouched}
             >
               J'accepte les{" "}
               <Link to={ROUTES.terms}>
                 Conditions Générales d'Utilisation
               </Link>{" "}
-              de Rela.
+              de {BRAND.name}.
             </CheckboxField>
 
             <p className="auth-consents__privacy">
@@ -211,18 +403,6 @@ export default function Inscription() {
               <Link to={ROUTES.privacy}>Politique de confidentialité</Link>{" "}
               pour comprendre comment vos données sont protégées.
             </p>
-
-            <CheckboxField
-              id="publish"
-              checked={publish}
-              onChange={(e) => setPublish(e.target.checked)}
-            >
-              J'accepte que mon profil soit présenté aux autres membres de
-              Rela.{" "}
-              <span className="opt">
-                Facultatif — modifiable à tout moment.
-              </span>
-            </CheckboxField>
           </div>
 
           <Button

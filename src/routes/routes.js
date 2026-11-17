@@ -4,6 +4,19 @@ export const ROUTES = {
   signup: "/inscription",
   forgotPassword: "/mot-de-passe-oublie",
   createProfile: "/creer-profil",
+  profiles: "/decouvrir",
+  profileDetail: "/profil/:id",
+  payment: "/paiement/:requestId",
+  dashboard: "/tableau-de-bord",
+  dashboardProfile: "/tableau-de-bord/profil",
+  dashboardViewed: "/tableau-de-bord/consultes",
+  dashboardLikes: "/tableau-de-bord/likes",
+  dashboardFavorites: "/tableau-de-bord/favoris",
+  dashboardRequests: "/tableau-de-bord/demandes",
+  dashboardHistory: "/tableau-de-bord/historique",
+  dashboardNotifications: "/tableau-de-bord/notifications",
+  dashboardSettings: "/tableau-de-bord/parametres",
+  about: "/a-propos",
   contact: "/contact",
   faq: "/faq",
   legal: "/mentions-legales",
@@ -11,7 +24,10 @@ export const ROUTES = {
   terms: "/conditions-utilisation",
 };
 
+export const paymentPath = (requestId) => `/paiement/${requestId}`;
+
 export const PLACEHOLDER_TITLES = {
+  [ROUTES.about]: "À propos",
   [ROUTES.forgotPassword]: "Mot de passe oublié",
   [ROUTES.contact]: "Nous contacter",
   [ROUTES.faq]: "Questions fréquentes",

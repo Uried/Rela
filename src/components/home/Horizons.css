@@ -18,7 +18,7 @@
 
 .horizons__title em {
   font-style: italic;
-  color: var(--plum-600);
+  color: var(--neutral-500);
 }
 
 .horizons__lead {
@@ -68,14 +68,14 @@
   flex-direction: column;
   padding: clamp(1.6rem, 2.5vw, 2.2rem);
   border: 1px solid var(--line);
-  background: var(--cream);
+  background: var(--paper);
   transition:
     border-color var(--dur) var(--ease),
     background-color var(--dur) var(--ease);
 }
 
 .horizon:hover {
-  border-color: var(--plum-200);
+  border-color: var(--neutral-200);
   background: var(--white);
 }
 
@@ -86,7 +86,7 @@
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-style: italic;
-  color: var(--sand-600);
+  color: var(--brand-600);
 }
 
 .horizon__icon {
@@ -97,7 +97,7 @@
   margin-bottom: 1.4rem;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  color: var(--plum);
+  color: var(--brand);
 }
 
 .horizon__title {
@@ -132,36 +132,36 @@
 
 /* ── Bloc accent prune ──────────────────────────────────── */
 
-.horizon--plum {
-  border-color: var(--plum);
-  background: var(--plum);
+.horizon--brand {
+  border-color: var(--ink-800);
+  background: var(--ink-950);
 }
 
-.horizon--plum:hover {
-  border-color: var(--plum-600);
-  background: var(--plum-800);
+.horizon--brand:hover {
+  border-color: var(--neutral-500);
+  background: var(--ink-800);
 }
 
-.horizon--plum .horizon__index {
-  color: var(--sand);
+.horizon--brand .horizon__index {
+  color: var(--accent-soft);
 }
 
-.horizon--plum .horizon__icon {
-  border-color: var(--plum-600);
-  color: var(--sand);
+.horizon--brand .horizon__icon {
+  border-color: var(--neutral-500);
+  color: var(--accent-soft);
 }
 
-.horizon--plum .horizon__title {
-  color: var(--cream);
+.horizon--brand .horizon__title {
+  color: var(--paper);
 }
 
-.horizon--plum .horizon__text {
-  color: var(--plum-200);
+.horizon--brand .horizon__text {
+  color: var(--neutral-200);
 }
 
-.horizon--plum .horizon__tags li {
-  border-color: var(--plum-600);
-  color: var(--plum-100);
+.horizon--brand .horizon__tags li {
+  border-color: var(--neutral-500);
+  color: var(--brand-50);
 }
 
 /* ── Bandeau destinations ───────────────────────────────── */
@@ -170,13 +170,13 @@
   flex-direction: row;
   align-items: center;
   gap: clamp(1.25rem, 3vw, 2.5rem);
-  background: var(--sand-100);
-  border-color: var(--sand-300);
+  background: var(--stone-100);
+  border-color: var(--brand-200);
 }
 
 .horizon-slot--e .horizon:hover {
-  background: var(--sand-200);
-  border-color: var(--sand-600);
+  background: var(--stone-200);
+  border-color: var(--brand-600);
 }
 
 .horizon-slot--e .horizon__icon {
@@ -199,7 +199,7 @@
 }
 
 .horizon-slot--e .horizon__tags li {
-  border-color: var(--sand-600);
+  border-color: var(--brand-600);
 }
 
 /* ── Responsive ─────────────────────────────────────────── */
