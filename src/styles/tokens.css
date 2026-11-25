@@ -39,8 +39,8 @@
   --success-soft: #eaf3ee;
 
   /* ── Typographie ──────────────────────────────────────── */
-  --font-display: "Fraunces Variable", "Georgia", serif;
-  --font-body: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Poppins", "Segoe UI", system-ui, sans-serif;
 
   --fs-eyebrow: 0.75rem;
   --fs-small: 0.875rem;

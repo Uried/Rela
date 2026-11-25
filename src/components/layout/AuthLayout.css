@@ -8,11 +8,15 @@
 /* ── Panneau marque ─────────────────────────────────────── */
 
 .auth__brand {
-  position: relative;
+  position: sticky;
+  top: 0;
+  align-self: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  height: 100vh;
+  height: 100svh;
   padding: clamp(2.25rem, 4vw, 3.5rem);
   background: var(--ink-950);
   color: var(--paper);
@@ -186,6 +190,8 @@
   }
 
   .auth__brand {
+    position: static;
+    height: auto;
     padding: 1.6rem var(--gutter);
   }
 

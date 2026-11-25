@@ -16,8 +16,8 @@ CSS personnalisé (pas de framework CSS), Lucide React, GSAP.
 - Couleurs et tokens : `src/styles/tokens.css` (rouge `#C51F32` `--brand`,
   noir `#171717` `--ink`, surfaces blanches `--paper`/`--white`,
   accent clair `--accent-soft` réservé aux fonds sombres).
-- Typographies : Fraunces Variable (titres) / Inter Variable (corps),
-  importées dans `src/main.jsx` via Fontsource.
+- Typographie : Poppins (titres et corps), importée dans `src/main.jsx`
+  via Fontsource (graisses 400/500/600/700 + italiques).
 - Contenus FR externalisés : `src/data/` — ne pas écrire de textes métier
   dans les composants.
 - Nom de marque : `src/data/brand.js` (`BRAND.name`) — source unique,

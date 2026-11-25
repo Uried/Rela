@@ -14,6 +14,7 @@ import {
   DEMO_REQUESTS,
 } from "../data/dashboardData";
 import { PAYMENT_AMOUNT } from "../data/paymentContent";
+import { clearSession, getSession, saveSession } from "../utils/session";
 
 const AppContext = createContext(null);
 const ACTIONS_KEY = "rela.actions.v1";
@@ -36,6 +37,7 @@ const memberName = (id) =>
   MEMBERS.find((m) => m.id === id)?.pseudo ?? "un membre";
 
 export function AppProvider({ children }) {
+  const [user, setUser] = useState(() => getSession());
   const [likes, setLikes] = useState(() => readJson(ACTIONS_KEY).likes ?? []);
   const [favorites, setFavorites] = useState(
     () => readJson(ACTIONS_KEY).favorites ?? [],
@@ -74,6 +76,16 @@ export function AppProvider({ children }) {
       // Stockage indisponible — les actions restent en mémoire.
     }
   }, [views, history, readNotifs, requests, extraNotifs]);
+
+  const signIn = useCallback((data) => {
+    setUser(data);
+    saveSession(data);
+  }, []);
+
+  const signOut = useCallback(() => {
+    setUser(null);
+    clearSession();
+  }, []);
 
   const pushHistory = useCallback((type, text) => {
     setHistory((h) =>
@@ -226,7 +238,9 @@ export function AppProvider({ children }) {
     () => ({
       appName: BRAND.name,
       minAge: 18,
-      user: null,
+      user,
+      signIn,
+      signOut,
       likes,
       favorites,
       toggleLike,
@@ -248,6 +262,9 @@ export function AppProvider({ children }) {
       markRequestCancelled,
     }),
     [
+      user,
+      signIn,
+      signOut,
       likes,
       favorites,
       toggleLike,

@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { LoaderCircle } from "lucide-react";
 import TextField from "../components/form/TextField";
 import PasswordField from "../components/form/PasswordField";
 import CheckboxField from "../components/form/CheckboxField";
-import FormNotice from "../components/form/FormNotice";
 import Button from "../components/common/Button";
 import { FIELD_ERRORS, LOGIN_FORM } from "../data/authContent";
+import { useApp } from "../context/AppContext";
+import { loadProfileData } from "../utils/profileStore";
 import { ROUTES } from "../routes/routes";
 import { isEmail, required } from "../utils/validation";
 import "./auth.css";
@@ -22,11 +23,12 @@ function validate(values) {
 }
 
 export default function Connexion() {
+  const navigate = useNavigate();
+  const { signIn } = useApp();
   const [values, setValues] = useState(EMPTY);
   const [touched, setTouched] = useState({});
   const [remember, setRemember] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState(false);
 
   const errors = useMemo(() => validate(values), [values]);
   const hasErrors = Object.keys(errors).length > 0;
@@ -42,8 +44,12 @@ export default function Connexion() {
     if (hasErrors) return;
     setSubmitting(true);
     window.setTimeout(() => {
-      setSubmitting(false);
-      setDone(true);
+      const draft = loadProfileData();
+      signIn({
+        pseudo: draft?.pseudo ?? values.email.split("@")[0],
+        email: values.email,
+      });
+      navigate(ROUTES.dashboard);
     }, 700);
   };
 
@@ -54,18 +60,7 @@ export default function Connexion() {
         <p className="auth-head__subtitle">{LOGIN_FORM.subtitle}</p>
       </header>
 
-      {done ? (
-        <div className="auth-done">
-          <FormNotice variant="success" title={LOGIN_FORM.demo.title}>
-            {LOGIN_FORM.demo.text}
-          </FormNotice>
-          <p className="auth-alt">
-            {LOGIN_FORM.altText}{" "}
-            <Link to={LOGIN_FORM.altLink.to}>{LOGIN_FORM.altLink.label}</Link>
-          </p>
-        </div>
-      ) : (
-        <form className="auth-form" onSubmit={onSubmit} noValidate>
+      <form className="auth-form" onSubmit={onSubmit} noValidate>
           <TextField
             id="email"
             label="Adresse e-mail"
@@ -122,14 +117,11 @@ export default function Connexion() {
             )}
           </Button>
         </form>
-      )}
 
-      {!done && (
-        <p className="auth-alt">
-          {LOGIN_FORM.altText}{" "}
-          <Link to={LOGIN_FORM.altLink.to}>{LOGIN_FORM.altLink.label}</Link>
-        </p>
-      )}
+      <p className="auth-alt">
+        {LOGIN_FORM.altText}{" "}
+        <Link to={LOGIN_FORM.altLink.to}>{LOGIN_FORM.altLink.label}</Link>
+      </p>
     </>
   );
 }

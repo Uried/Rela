@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, LayoutDashboard, Menu, X } from "lucide-react";
 import { NAV_LINKS } from "../../data/navigation";
+import { useApp } from "../../context/AppContext";
 import { ROUTES } from "../../routes/routes";
 import { useScrollPosition } from "../../hooks/useScrollPosition";
 import { cn } from "../../utils/cn";
@@ -11,6 +12,7 @@ import "./Navbar.css";
 
 export default function Navbar() {
   const scrolled = useScrollPosition(12);
+  const { user } = useApp();
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
   const overHero = pathname === "/" && !scrolled && !open;
@@ -47,13 +49,22 @@ export default function Navbar() {
           </nav>
 
           <div className="site-header__actions">
-            <Button to={ROUTES.login} variant="ghost" size="sm">
-              Se connecter
-            </Button>
-            <Button to={ROUTES.signup} size="sm">
-              S'inscrire
-              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-            </Button>
+            {user ? (
+              <Button to={ROUTES.dashboard} size="sm">
+                <LayoutDashboard size={15} aria-hidden="true" />
+                Mon espace
+              </Button>
+            ) : (
+              <>
+                <Button to={ROUTES.login} variant="ghost" size="sm">
+                  Se connecter
+                </Button>
+                <Button to={ROUTES.signup} size="sm">
+                  S'inscrire
+                  <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+                </Button>
+              </>
+            )}
           </div>
 
           <button
@@ -89,13 +100,22 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="mobile-menu__actions">
-          <Button to={ROUTES.signup} size="lg" tabIndex={open ? 0 : -1}>
-            Créer mon profil
-            <ArrowRight size={18} aria-hidden="true" />
-          </Button>
-          <Button to={ROUTES.login} variant="secondary" size="lg" tabIndex={open ? 0 : -1}>
-            Se connecter
-          </Button>
+          {user ? (
+            <Button to={ROUTES.dashboard} size="lg" tabIndex={open ? 0 : -1}>
+              <LayoutDashboard size={18} aria-hidden="true" />
+              Mon espace
+            </Button>
+          ) : (
+            <>
+              <Button to={ROUTES.signup} size="lg" tabIndex={open ? 0 : -1}>
+                Créer mon profil
+                <ArrowRight size={18} aria-hidden="true" />
+              </Button>
+              <Button to={ROUTES.login} variant="secondary" size="lg" tabIndex={open ? 0 : -1}>
+                Se connecter
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </>

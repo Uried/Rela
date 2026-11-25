@@ -43,10 +43,6 @@ export const SIGNUP_FORM = {
   submitting: "Création en cours…",
   altText: "Déjà membre ?",
   altLink: { label: "Se connecter", to: ROUTES.login },
-  demo: {
-    title: "Inscription prête — démonstration",
-    text: "Vos informations sont valides. La création réelle de compte sera disponible lorsque le serveur sera raccordé : aucune donnée n'a été envoyée.",
-  },
 };
 
 export const SHARING = {
@@ -88,10 +84,6 @@ export const LOGIN_FORM = {
   submitting: "Connexion en cours…",
   altText: "Pas encore membre ?",
   altLink: { label: "Créer un compte", to: ROUTES.signup },
-  demo: {
-    title: "Connexion simulée — démonstration",
-    text: "Vos identifiants ont le bon format. L'authentification réelle sera disponible lorsque le serveur sera raccordé : aucune donnée n'a été envoyée.",
-  },
 };
 
 export const FIELD_ERRORS = {

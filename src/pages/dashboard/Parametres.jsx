@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Lock, Power, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Lock, LogOut, Power, Trash2 } from "lucide-react";
 import Button from "../../components/common/Button";
 import FormNotice from "../../components/form/FormNotice";
 import Modal from "../../components/common/Modal";
@@ -7,6 +8,8 @@ import PasswordField from "../../components/form/PasswordField";
 import PasswordRequirements from "../../components/form/PasswordRequirements";
 import ConsentGrants from "../../components/consent/ConsentGrants";
 import { SETTINGS_TEXT as T } from "../../data/dashboardContent";
+import { useApp } from "../../context/AppContext";
+import { ROUTES } from "../../routes/routes";
 import { isPasswordValid, required } from "../../utils/validation";
 import { loadProfileData, patchProfileData } from "../../utils/profileStore";
 import { cn } from "../../utils/cn";
@@ -20,6 +23,8 @@ function formatNow() {
 const PWD_INITIAL = { current: "", next: "", confirm: "" };
 
 export default function Parametres() {
+  const navigate = useNavigate();
+  const { signOut } = useApp();
   const [pwd, setPwd] = useState(PWD_INITIAL);
   const [pwdTouched, setPwdTouched] = useState({});
   const [pwdDone, setPwdDone] = useState(false);
@@ -168,6 +173,25 @@ export default function Parametres() {
           {T.accountTitle}
         </h2>
         <div className="db-account">
+          <div className="db-account__item">
+            <div>
+              <p className="db-account__label">Se déconnecter</p>
+              <p className="db-account__text">
+                Fermer la session simulée sur cet appareil.
+              </p>
+            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                signOut();
+                navigate(ROUTES.home);
+              }}
+            >
+              <LogOut size={14} aria-hidden="true" />
+              Déconnexion
+            </Button>
+          </div>
           <div className="db-account__item">
             <div>
               <p className="db-account__label">{T.deactivateLabel}</p>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Check, LoaderCircle, Lock } from "lucide-react";
 import TextField from "../components/form/TextField";
 import SelectField from "../components/form/SelectField";
@@ -7,7 +7,6 @@ import ChipGroup from "../components/form/ChipGroup";
 import PasswordField from "../components/form/PasswordField";
 import PasswordRequirements from "../components/form/PasswordRequirements";
 import CheckboxField from "../components/form/CheckboxField";
-import FormNotice from "../components/form/FormNotice";
 import Button from "../components/common/Button";
 import { FIELD_ERRORS, SHARING, SIGNUP_FORM } from "../data/authContent";
 import { BRAND } from "../data/brand";
@@ -17,7 +16,9 @@ import {
   SEXES,
 } from "../data/onboardingContent";
 import { ROUTES } from "../routes/routes";
+import { useApp } from "../context/AppContext";
 import { computeAge } from "../utils/profileValidation";
+import { patchProfileData } from "../utils/profileStore";
 import {
   isEmail,
   isPasswordValid,
@@ -83,6 +84,8 @@ function validate(values, cgu, understood) {
 }
 
 export default function Inscription() {
+  const navigate = useNavigate();
+  const { signIn } = useApp();
   const [values, setValues] = useState(EMPTY);
   const [touched, setTouched] = useState({});
   const [cgu, setCgu] = useState(false);
@@ -90,7 +93,6 @@ export default function Inscription() {
   const [grants, setGrants] = useState(EMPTY_GRANTS);
   const [consentTouched, setConsentTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState(false);
 
   const errors = useMemo(
     () => validate(values, cgu, understood),
@@ -115,8 +117,22 @@ export default function Inscription() {
     if (hasErrors) return;
     setSubmitting(true);
     window.setTimeout(() => {
-      setSubmitting(false);
-      setDone(true);
+      signIn({
+        prenom: values.prenom,
+        nom: values.nom,
+        pseudo: values.pseudo,
+        email: values.email,
+      });
+      patchProfileData({
+        pseudo: values.pseudo,
+        birthDate: values.birthDate,
+        sexe: values.sexe,
+        paysResidence: values.paysResidence,
+        ville: values.ville,
+        situationMatrimoniale: values.situationMatrimoniale,
+        consentGrants: grants,
+      });
+      navigate(ROUTES.createProfile);
     }, 700);
   };
 
@@ -127,20 +143,7 @@ export default function Inscription() {
         <p className="auth-head__subtitle">{SIGNUP_FORM.subtitle}</p>
       </header>
 
-      {done ? (
-        <div className="auth-done">
-          <FormNotice variant="success" title={SIGNUP_FORM.demo.title}>
-            {SIGNUP_FORM.demo.text}
-          </FormNotice>
-          <p className="auth-alt">
-            {SIGNUP_FORM.altText}{" "}
-            <Link to={SIGNUP_FORM.altLink.to}>
-              {SIGNUP_FORM.altLink.label}
-            </Link>
-          </p>
-        </div>
-      ) : (
-        <form className="auth-form" onSubmit={onSubmit} noValidate>
+      <form className="auth-form" onSubmit={onSubmit} noValidate>
           <p className="auth-group__title">
             {SIGNUP_FORM.groups.account}
           </p>
@@ -421,14 +424,11 @@ export default function Inscription() {
             )}
           </Button>
         </form>
-      )}
 
-      {!done && (
-        <p className="auth-alt">
-          {SIGNUP_FORM.altText}{" "}
-          <Link to={SIGNUP_FORM.altLink.to}>{SIGNUP_FORM.altLink.label}</Link>
-        </p>
-      )}
+      <p className="auth-alt">
+        {SIGNUP_FORM.altText}{" "}
+        <Link to={SIGNUP_FORM.altLink.to}>{SIGNUP_FORM.altLink.label}</Link>
+      </p>
     </>
   );
 }

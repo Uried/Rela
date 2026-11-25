@@ -118,6 +118,64 @@ export const ADMIN_PRIVATE = {
     consentGrants: { phone: false, email: false, other: false },
     consentHistory: [],
   },
+  "brice-n": {
+    nom: "Ngounou", prenom: "Brice",
+    email: "brice.ngounou@exemple.com", phone: "+237 6 94 22 76 10",
+    registeredAt: "2025-05-27T08:40:00",
+    accountStatus: "actif", profileStatus: "visible",
+    consentGrants: { phone: true, email: true, other: false },
+    consentHistory: [
+      { at: "27/05/2025 · 08:44", action: "Partage « Numéro de téléphone » activé" },
+      { at: "27/05/2025 · 08:44", action: "Partage « Adresse e-mail » activé" },
+    ],
+  },
+  "sandrine-m": {
+    nom: "Mbele", prenom: "Sandrine",
+    email: "sandrine.mbele@exemple.com", phone: "+237 6 77 51 83 24",
+    registeredAt: "2025-04-19T17:26:00",
+    accountStatus: "actif", profileStatus: "visible",
+    consentGrants: { phone: false, email: true, other: false },
+    consentHistory: [
+      { at: "19/04/2025 · 17:30", action: "Partage « Adresse e-mail » activé" },
+    ],
+  },
+  "rodolphe-e": {
+    nom: "Etoundi", prenom: "Rodolphe",
+    email: "r.etoundi@exemple.com", phone: "+237 6 96 14 52 08",
+    registeredAt: "2025-03-15T13:02:00",
+    accountStatus: "actif", profileStatus: "visible",
+    consentGrants: { phone: true, email: false, other: true },
+    consentHistory: [
+      { at: "15/03/2025 · 13:06", action: "Partage « Numéro de téléphone » activé" },
+    ],
+  },
+  "vanessa-t": {
+    nom: "Tanyi", prenom: "Vanessa",
+    email: "vanessa.tanyi@exemple.com", phone: "+237 6 71 28 64 90",
+    registeredAt: "2025-06-03T10:48:00",
+    accountStatus: "actif", profileStatus: "en_attente",
+    consentGrants: { phone: false, email: true, other: false },
+    consentHistory: [],
+  },
+  "christian-f": {
+    nom: "Fotsing", prenom: "Christian",
+    email: "christian.fotsing@exemple.com", phone: "+237 6 90 37 46 55",
+    registeredAt: "2025-01-30T15:57:00",
+    accountStatus: "actif", profileStatus: "visible",
+    consentGrants: { phone: true, email: false, other: false },
+    consentHistory: [],
+  },
+  "merveille-k": {
+    nom: "Kengne", prenom: "Merveille",
+    email: "merveille.kengne@exemple.com", phone: "+237 6 55 92 10 71",
+    registeredAt: "2025-05-08T09:34:00",
+    accountStatus: "actif", profileStatus: "visible",
+    consentGrants: { phone: true, email: true, other: false },
+    consentHistory: [
+      { at: "08/05/2025 · 09:38", action: "Partage « Numéro de téléphone » activé" },
+      { at: "08/05/2025 · 09:38", action: "Partage « Adresse e-mail » activé" },
+    ],
+  },
 };
 
 // Demandes de coordonnées — mêmes structures que le parcours membre.
