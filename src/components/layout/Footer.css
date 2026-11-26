@@ -70,6 +70,7 @@
   display: inline-grid;
   place-items: center;
   min-width: 2.1rem;
+  flex-shrink: 0;
   height: 2.1rem;
   border: 1px solid var(--brand-700);
   border-radius: 50%;

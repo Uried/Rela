@@ -27,3 +27,13 @@
 .logo--light {
   color: var(--paper);
 }
+
+@media (max-width: 34rem) {
+  .logo {
+    font-size: clamp(1.1rem, 5.5vw, 1.65rem);
+  }
+
+  .logo__dot {
+    flex-shrink: 0;
+  }
+}

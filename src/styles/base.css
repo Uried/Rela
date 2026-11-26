@@ -40,6 +40,14 @@ p {
   text-wrap: pretty;
 }
 
+h1, h2, h3, h4, p, dd, a {
+  overflow-wrap: anywhere;
+}
+
+fieldset {
+  min-width: 0;
+}
+
 img,
 svg,
 video {

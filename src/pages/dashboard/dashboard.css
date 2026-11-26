@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: 15rem 1fr;
   gap: 2.5rem;
-  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) var(--space-section);
+  padding-block: calc(var(--header-h) + clamp(2rem, 1.5rem + 2vw, 3.5rem)) var(--space-section);
   align-items: start;
 }
 
@@ -814,16 +814,29 @@
   color: var(--danger);
 }
 
+@media (min-width: 48.01rem) and (max-width: 75rem) {
+  .req {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.65rem;
+  }
+
+  .req__who {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ── Responsive ─────────────────────────────────────────── */
 
 @media (max-width: 61.99rem) {
   .db {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
+    padding-top: calc(var(--header-h) + 1.5rem);
   }
 
   .db-side {
     position: static;
+    min-width: 0;
   }
 
   .db-side__title {
@@ -839,6 +852,7 @@
 
   .db-nav__link {
     flex-shrink: 0;
+    white-space: nowrap;
     border-left: 0;
     border-bottom: 2px solid transparent;
     border-radius: var(--radius-sm) var(--radius-sm) 0 0;
@@ -854,7 +868,32 @@
 }
 
 @media (max-width: 48rem) {
+  .db-content .db-account__item,
+  .db-content .db-block__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .db-content .db-account__item > .btn {
+    width: 100%;
+  }
+
+  .notif {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .notif__body {
+    flex-basis: calc(100% - 3rem);
+  }
+
+  .notif__read {
+    margin-left: 3rem;
+    min-height: 2.75rem;
+  }
+
   .req {
+    overflow-wrap: anywhere;
     grid-template-columns: 1fr auto;
     row-gap: 0.5rem;
   }
@@ -885,10 +924,55 @@
   .req__status {
     grid-column: 1;
     justify-self: start;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .db-content .db-block,
+  .db-content .empty {
+    padding: 1.2rem;
   }
 
   .db-profile {
     flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .db-profile__main,
+  .db-profile__progress {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .db-profile__name,
+  .db-profile__meta,
+  .db-row dd {
+    overflow-wrap: anywhere;
+  }
+
+  .db-rows {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .db-visibility__note {
     align-items: flex-start;
+  }
+
+  .db-visibility svg {
+    flex-shrink: 0;
+  }
+
+  .db-content .db-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .db-content .db-actions .btn,
+  .db-content .empty .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }

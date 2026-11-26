@@ -3,6 +3,7 @@
   inset-inline: 0;
   top: 0;
   z-index: 60;
+  background: var(--paper);
   border-bottom: 1px solid transparent;
   transition:
     background-color var(--dur) var(--ease),
@@ -67,6 +68,10 @@
 }
 
 /* ── État transparent au-dessus du hero ──────────────────── */
+
+.site-header--over {
+  background: transparent;
+}
 
 .site-header--over .logo {
   color: var(--paper);
@@ -201,7 +206,27 @@
     display: none;
   }
 
+  .site-header__inner {
+    gap: 0.75rem;
+  }
+
+  .site-header .logo {
+    font-size: clamp(1.05rem, 5.5vw, 1.65rem);
+  }
+
   .site-header__burger {
     display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .mobile-menu {
+    height: 100dvh;
+    overflow-y: auto;
+    gap: 1.5rem;
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  .mobile-menu__link {
+    padding-block: 0.8rem;
   }
 }

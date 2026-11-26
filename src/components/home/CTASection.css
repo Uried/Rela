@@ -93,3 +93,24 @@
   letter-spacing: 0.04em;
   color: rgb(255 255 255 / 0.65);
 }
+
+@media (max-width: 34rem) {
+  .cta__eyebrow {
+    gap: 0.4rem;
+    letter-spacing: 0.1em;
+  }
+
+  .cta__eyebrow::before,
+  .cta__eyebrow::after {
+    width: 1rem;
+    flex-shrink: 0;
+  }
+
+  .cta__actions {
+    width: 100%;
+  }
+
+  .cta__actions .btn {
+    width: 100%;
+  }
+}

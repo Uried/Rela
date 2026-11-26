@@ -1,7 +1,7 @@
 /* ── Découverte des profils ──────────────────────────────── */
 
 .discover {
-  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) var(--space-section);
+  padding-block: calc(var(--header-h) + clamp(2.5rem, 2rem + 3vw, 4.5rem)) var(--space-section);
 }
 
 .discover__head {
@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 2rem 0 1rem;
+  margin-block: 2rem 1rem;
 }
 
 .discover__search {
@@ -166,7 +166,7 @@
 /* ── Détail profil ──────────────────────────────────────── */
 
 .pd {
-  padding-block: 2rem var(--space-section);
+  padding-block: calc(var(--header-h) + 2rem) var(--space-section);
 }
 
 .pd__back {
@@ -469,7 +469,7 @@
 /* ── Profil introuvable ─────────────────────────────────── */
 
 .pnf {
-  padding-block: var(--space-section);
+  padding-block: calc(var(--header-h) + 2rem) var(--space-section);
   max-width: 34rem;
 }
 
@@ -504,6 +504,46 @@
 }
 
 @media (max-width: 48rem) {
+  .discover {
+    padding-top: calc(var(--header-h) + 1.75rem);
+  }
+
+  .discover__tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .discover__search {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .discover__search svg,
+  .discover__filter-toggle svg {
+    flex-shrink: 0;
+  }
+
+  .discover__search input {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .discover__filter-toggle {
+    justify-content: center;
+    min-height: 3rem;
+    white-space: nowrap;
+  }
+
+  .filters__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters__actions {
+    flex-wrap: wrap;
+  }
+
   .pd__grid {
     grid-template-columns: 1fr;
   }
@@ -521,6 +561,30 @@
   .pd__head {
     flex-direction: column;
     gap: 1rem;
+  }
+
+  .pd__id {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .pd__block {
+    min-width: 0;
+    padding: 1.1rem;
+  }
+
+  .pd__actions > .btn,
+  .pd__actions > .pd__act {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pd__private {
+    align-items: flex-start;
+  }
+
+  .pd__private svg {
+    flex-shrink: 0;
   }
 
   .pd__facts > div {

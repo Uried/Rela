@@ -195,7 +195,7 @@
 .adm-body {
   flex: 1;
   display: grid;
-  grid-template-columns: 14rem 1fr;
+  grid-template-columns: 14rem minmax(0, 1fr);
   align-items: start;
 }
 
@@ -1025,11 +1025,12 @@
 
 @media (max-width: 61.99rem) {
   .adm-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .adm-side {
     position: static;
+    min-width: 0;
     padding: 0.75rem var(--gutter) 0;
   }
 
@@ -1059,6 +1060,85 @@
 }
 
 @media (max-width: 48rem) {
+  .adm-top {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .adm-top__brand {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+  }
+
+  .adm-top__right {
+    margin-left: auto;
+  }
+
+  .adm-top__pop {
+    position: static;
+  }
+
+  .adm-pop {
+    right: var(--gutter);
+    top: calc(100% + 0.3rem);
+    width: min(22rem, calc(100vw - 2 * var(--gutter)));
+    max-height: min(22rem, 60dvh);
+  }
+
+  .admp__title,
+  .kpi__value {
+    overflow-wrap: anywhere;
+  }
+
+  .ablock {
+    min-width: 0;
+    padding: 1.1rem;
+  }
+
+  .adrows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .afilters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .afilters__search {
+    min-width: 0;
+  }
+
+  .afilters select,
+  .aconfirm__select {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1rem;
+  }
+
+  .aprefs__item,
+  .agrants li {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .adm-main .db-actions {
+    flex-direction: column;
+  }
+
+  .adm-main .dbm__rows > div {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .adm-main .dbm__rows dt {
+    min-width: 0;
+  }
+
+  .adm-main .db-actions .btn {
+    width: 100%;
+  }
+
   .adm-top__who {
     display: none;
   }
@@ -1082,11 +1162,25 @@
 
   .atable td {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.35rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
     border-bottom: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .atable .atable__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .atable .apill {
+    max-width: 100%;
+    white-space: normal;
   }
 
   .atable td::before {

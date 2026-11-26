@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Bookmark, GraduationCap, Heart, MapPin } from "lucide-react";
+import { ArrowRight, Bookmark, Briefcase, GraduationCap, Heart, MapPin } from "lucide-react";
 import { DISCOVER } from "../../data/discoverContent";
 import { useApp } from "../../context/AppContext";
 import { cn } from "../../utils/cn";
@@ -9,97 +9,69 @@ export default function MemberCard({ member }) {
   const { isLiked, isFavorite, toggleLike, toggleFavorite } = useApp();
   const liked = isLiked(member.id);
   const fav = isFavorite(member.id);
-
-  const initials = member.pseudo
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  const initials = member.pseudo.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const profilePath = `/profil/${member.id}`;
 
   return (
     <article className="mcard">
-      <Link
-        to={`/profil/${member.id}`}
-        className="mcard__link"
-        aria-label={`Voir le profil de ${member.pseudo}`}
-      >
-        <div className="mcard__head">
-          <span className="mcard__avatar" aria-hidden="true">
+      <div className="mcard__cover" aria-hidden="true">
+        <span className="mcard__cover-line" />
+        <span className="mcard__cover-mark">CA</span>
+      </div>
+      <div className="mcard__body">
+        <div className="mcard__portrait-row">
+          <Link to={profilePath} className="mcard__avatar" aria-label={`Voir le profil de ${member.pseudo}`}>
             {initials}
-          </span>
-          <div className="mcard__id">
-            <h3 className="mcard__name">
-              {member.pseudo}
-              <span className="mcard__age"> · {member.age} ans</span>
-            </h3>
-            <p className="mcard__loc">
-              <MapPin size={13} aria-hidden="true" />
-              {member.ville}, {member.paysResidence}
-            </p>
-          </div>
+          </Link>
+          <span className="mcard__age">{member.age} ans</span>
         </div>
-
-        <dl className="mcard__facts">
-          <div className="mcard__fact">
-            <dt>
-              <GraduationCap size={13} aria-hidden="true" />
-              Études
-            </dt>
-            <dd>{member.niveauEtudes}</dd>
-          </div>
-          <div className="mcard__fact">
-            <dt>Domaine</dt>
-            <dd>{member.domaineProfessionnel}</dd>
-          </div>
-          <div className="mcard__fact">
-            <dt>Langues</dt>
-            <dd>
-              {DISCOVER.card.fr} {member.niveauFrancais} · {DISCOVER.card.en}{" "}
-              {member.niveauAnglais}
-            </dd>
-          </div>
-          <div className="mcard__fact">
-            <dt>Projet Canada</dt>
-            <dd>
-              {member.province} · {member.avancement}
-            </dd>
-          </div>
-        </dl>
-
+        <h3 className="mcard__name"><Link to={profilePath}>{member.pseudo}</Link></h3>
+        <p className="mcard__loc">
+          <MapPin size={13} aria-hidden="true" />
+          {member.ville}, {member.paysResidence}
+        </p>
+        <p className="mcard__profession">
+          <Briefcase size={14} aria-hidden="true" />
+          {member.domaineProfessionnel}
+        </p>
         <p className="mcard__pres">{member.presentation}</p>
-      </Link>
-
+        <div className="mcard__project">
+          <div className="mcard__project-top">
+            <span className="mcard__project-label">Projet Canada</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </div>
+          <p className="mcard__province">{member.province}</p>
+          <p className="mcard__stage">{member.avancement}</p>
+        </div>
+        <div className="mcard__details">
+          <p className="mcard__education"><GraduationCap size={15} aria-hidden="true" />{member.niveauEtudes}</p>
+          <p className="mcard__language"><strong>{DISCOVER.card.fr}</strong> {member.niveauFrancais}</p>
+          <p className="mcard__language"><strong>{DISCOVER.card.en}</strong> {member.niveauAnglais}</p>
+        </div>
+      </div>
       <div className="mcard__actions">
+        <Link to={profilePath} className="mcard__view" aria-label={`Voir le profil de ${member.pseudo}`}>
+          Voir le profil <ArrowRight size={16} aria-hidden="true" />
+        </Link>
         <button
           type="button"
           className={cn("mcard__act", liked && "mcard__act--liked")}
           onClick={() => toggleLike(member.id)}
           aria-pressed={liked}
-          aria-label={liked ? DISCOVER.unlikeLabel : DISCOVER.likeLabel}
+          aria-label={`${liked ? DISCOVER.unlikeLabel : DISCOVER.likeLabel} — ${member.pseudo}`}
+          title={liked ? DISCOVER.unlikeLabel : DISCOVER.likeLabel}
         >
-          <Heart
-            size={17}
-            strokeWidth={2}
-            fill={liked ? "currentColor" : "none"}
-            aria-hidden="true"
-          />
-          {liked ? "Liké" : "Like"}
+          <Heart size={18} fill={liked ? "currentColor" : "none"} aria-hidden="true" />
         </button>
         <button
           type="button"
           className={cn("mcard__act", fav && "mcard__act--fav")}
           onClick={() => toggleFavorite(member.id)}
           aria-pressed={fav}
-          aria-label={fav ? DISCOVER.unfavLabel : DISCOVER.favLabel}
+          aria-label={`${fav ? DISCOVER.unfavLabel : DISCOVER.favLabel} — ${member.pseudo}`}
+          title={fav ? DISCOVER.unfavLabel : DISCOVER.favLabel}
         >
-          <Bookmark
-            size={16}
-            strokeWidth={2}
-            fill={fav ? "currentColor" : "none"}
-            aria-hidden="true"
-          />
-          {fav ? "Favori" : "Favoris"}
+          <Bookmark size={18} fill={fav ? "currentColor" : "none"} aria-hidden="true" />
         </button>
       </div>
     </article>

@@ -6,9 +6,11 @@
   border: 1px solid transparent;
   border-radius: 999px;
   font-weight: 550;
-  line-height: 1;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.35;
   transition:
     background-color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),

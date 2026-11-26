@@ -167,6 +167,7 @@
 }
 
 .auth__content {
+  min-width: 0;
   width: min(100%, 30rem);
   animation: auth-fade 0.55s var(--ease);
 }
@@ -182,6 +183,19 @@
   }
 }
 
+@media (min-width: 60.01rem) and (max-height: 48rem) {
+  .auth__brand {
+    position: relative;
+    height: auto;
+    align-self: stretch;
+    justify-content: flex-start;
+  }
+
+  .auth__brand-body {
+    margin-block: 0;
+  }
+}
+
 /* ── Responsive ─────────────────────────────────────────── */
 
 @media (max-width: 60rem) {
@@ -190,6 +204,7 @@
   }
 
   .auth__brand {
+    min-width: 0;
     position: static;
     height: auto;
     padding: 1.6rem var(--gutter);
@@ -212,7 +227,12 @@
     display: none;
   }
 
+  .auth__brand .logo {
+    font-size: clamp(1.1rem, 5.5vw, 1.65rem);
+  }
+
   .auth__main {
+    min-width: 0;
     align-items: flex-start;
     padding-top: 4.75rem;
     padding-bottom: 3.5rem;

@@ -168,6 +168,14 @@
 }
 
 @media (max-width: 30rem) {
+  .hero__title {
+    font-size: clamp(2.1rem, 9vw, 3rem);
+  }
+
+  .hero__inner {
+    padding-top: calc(var(--header-h) + 2rem);
+  }
+
   .hero__actions .btn {
     width: 100%;
   }

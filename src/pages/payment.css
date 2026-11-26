@@ -2,7 +2,7 @@
 
 .pay {
   max-width: 46rem;
-  padding-block: clamp(2rem, 1.5rem + 2.5vw, 4rem) var(--space-section);
+  padding-block: calc(var(--header-h) + clamp(2rem, 1.5rem + 2.5vw, 4rem)) var(--space-section);
 }
 
 /* Stepper */
@@ -494,6 +494,46 @@
 /* ── Responsive ─────────────────────────────────────────── */
 
 @media (max-width: 34rem) {
+  .pay-card {
+    padding: 1.1rem;
+  }
+
+  .pay-recap,
+  .pay-summary {
+    padding: 0.85rem;
+  }
+
+  .pay-recap__row,
+  .pay-summary > div,
+  .reqm__price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .pay-summary dd,
+  .pay-recap__row strong {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .pay-actions {
+    flex-direction: column;
+  }
+
+  .pay-actions .btn {
+    width: 100%;
+  }
+
+  .reqm__head {
+    align-items: flex-start;
+  }
+
+  .pm {
+    padding: 0.85rem;
+    gap: 0.65rem;
+  }
+
   .pms {
     grid-template-columns: 1fr;
   }

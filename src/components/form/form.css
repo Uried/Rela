@@ -1,5 +1,18 @@
 /* ── Champ texte ────────────────────────────────────────── */
 
+.field,
+.field__control,
+.check__text {
+  min-width: 0;
+}
+
+.field__control input,
+.field__control select,
+.field__control textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .field__label {
   display: flex;
   align-items: baseline;
@@ -516,4 +529,37 @@
 
 .photo__action--remove {
   color: var(--danger);
+}
+
+@media (max-width: 48rem) {
+  .field__control input,
+  .field__control select,
+  .field__control textarea {
+    font-size: 1rem;
+  }
+
+  .field__label,
+  .field__foot,
+  .photo__preview-actions {
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .photo__preview {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .photo__preview > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .photo__preview-name {
+    max-width: 100%;
+  }
 }

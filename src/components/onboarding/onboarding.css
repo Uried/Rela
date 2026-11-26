@@ -966,10 +966,64 @@
   }
 
   .ob-topbar__inner {
-    gap: 0.9rem;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 4.4rem;
+    padding-block: 0.75rem;
   }
 
   .ob-saved {
     margin-left: auto;
+    white-space: normal;
+  }
+
+  .ob-main,
+  .ob-body > *,
+  .pv__head > div {
+    min-width: 0;
+  }
+
+  .ob-nav,
+  .ob-visibility__toggle {
+    flex-wrap: wrap;
+  }
+
+  .ob-nav > .btn,
+  .ob-done__actions > .btn {
+    width: 100%;
+  }
+
+  .ob-grant__head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .rep__entry {
+    padding: 2.75rem 1rem 1rem;
+  }
+
+  .rep__grid {
+    padding-right: 0;
+  }
+
+  .pv-overlay {
+    padding: 0.75rem;
+  }
+
+  .pv {
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .pv__body {
+    padding: 1.1rem;
+  }
+
+  .pv__head {
+    flex-wrap: wrap;
+  }
+
+  .pv__close {
+    flex-shrink: 0;
   }
 }
