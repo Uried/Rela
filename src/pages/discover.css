@@ -5,7 +5,77 @@
 }
 
 .discover.discover--focus {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
   padding-block: calc(var(--header-h) + 1.25rem) 3rem;
+  background: radial-gradient(ellipse at 0 25%, rgb(197 31 50 / 5%), transparent 45%), radial-gradient(ellipse at 100% 75%, rgb(197 31 50 / 4%), transparent 45%), var(--paper);
+}
+
+.discovery-scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.discovery-scenery__shape {
+  position: absolute;
+  display: block;
+  color: var(--brand);
+  opacity: 0.14;
+  animation: discovery-wind 34s ease-in-out infinite alternate;
+}
+
+.discovery-scenery > span { scale: 0.65; }
+.discovery-scenery__shape > svg { width: 100%; height: 100%; stroke-width: 1; }
+.discovery-scenery__passport { top: 23%; left: 0; width: 210px; height: 260px; animation-delay: -9s; }
+.discovery-scenery__passport > svg:last-child { position: absolute; width: 60px; height: 60px; top: 88px; left: 40px; }
+.discovery-scenery__document { top: 56%; left: 0; width: 220px; height: 270px; animation-name: discovery-gust; animation-duration: 41s; animation-delay: -25s; }
+.discovery-scenery__plane { top: 21%; left: 0; width: 140px; height: 140px; animation-duration: 27s; animation-delay: -19s; animation-direction: alternate-reverse; }
+.discovery-scenery__leaf { top: 72%; left: 0; width: 160px; height: 160px; animation-name: discovery-gust; animation-duration: 32s; animation-delay: -6s; }
+.discovery-scenery__bubble { position: absolute; left: 0; border: 1px solid rgb(197 31 50 / 10%); border-radius: 50%; background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 85%), rgb(197 31 50 / 5%)); animation: discovery-wind 46s ease-in-out infinite alternate; }
+.discovery-scenery__bubble--one { width: 280px; height: 280px; top: 45%; animation-delay: -32s; }
+.discovery-scenery__bubble--two { width: 150px; height: 150px; top: 14%; animation-name: discovery-gust; animation-duration: 37s; animation-delay: -12s; }
+.discovery-scenery__bubble--three { width: 240px; height: 240px; top: 65%; animation-duration: 51s; animation-delay: -7s; animation-direction: alternate-reverse; }
+.discovery-scenery__diamond { position: absolute; top: 48%; left: 0; width: 52px; height: 52px; border: 1px solid rgb(197 31 50 / 15%); animation: discovery-gust 29s ease-in-out -16s infinite alternate-reverse; }
+
+.discovery-scenery__suitcase { top: 38%; left: 0; width: 190px; height: 230px; animation-duration: 43s; animation-delay: -17s; }
+.discovery-scenery__globe { top: 64%; left: 0; width: 200px; height: 200px; animation-name: discovery-gust; animation-duration: 49s; animation-delay: -34s; }
+.discovery-scenery__ticket { top: 16%; left: 0; width: 190px; height: 140px; animation-name: discovery-gust; animation-duration: 36s; animation-delay: -8s; }
+.discovery-scenery__compass { top: 80%; left: 0; width: 155px; height: 155px; animation-duration: 39s; animation-delay: -27s; animation-direction: alternate-reverse; }
+.discovery-scenery__maple { left: 0; width: 145px; height: 145px; }
+.discovery-scenery__maple--one { top: 30%; animation-duration: 31s; animation-delay: -23s; }
+.discovery-scenery__maple--two { top: 68%; width: 105px; height: 105px; animation-name: discovery-gust; animation-duration: 38s; animation-delay: -14s; }
+.discovery-scenery__bubble--four { width: 110px; height: 110px; top: 34%; animation-name: discovery-gust; animation-duration: 44s; animation-delay: -21s; }
+.discovery-scenery__bubble--five { width: 190px; height: 190px; top: 82%; animation-duration: 53s; animation-delay: -39s; }
+
+@keyframes discovery-wind {
+  0% { transform: translate(-300px, 12vh) rotate(-30deg); }
+  24% { transform: translate(32vw, -18vh) rotate(22deg); }
+  47% { transform: translate(18vw, 15vh) rotate(-18deg); }
+  73% { transform: translate(70vw, -12vh) rotate(40deg); }
+  100% { transform: translate(calc(100vw + 30px), 6vh) rotate(95deg); }
+}
+
+@keyframes discovery-gust {
+  0% { transform: translate(calc(100vw + 30px), -20vh) rotate(35deg); }
+  27% { transform: translate(62vw, 13vh) rotate(-35deg); }
+  50% { transform: translate(78vw, -16vh) rotate(15deg); }
+  76% { transform: translate(25vw, 8vh) rotate(-60deg); }
+  100% { transform: translate(-300px, -22vh) rotate(-120deg); }
+}
+
+@media (max-width: 48rem) {
+  .discovery-scenery__shape { opacity: 0.07; }
+  .discovery-scenery__plane, .discovery-scenery__leaf, .discovery-scenery__diamond, .discovery-scenery__bubble--two,
+  .discovery-scenery__suitcase, .discovery-scenery__globe, .discovery-scenery__ticket, .discovery-scenery__compass,
+  .discovery-scenery__maple--two, .discovery-scenery__bubble--four, .discovery-scenery__bubble--five { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discovery-scenery > span { animation: none; }
 }
 
 .discover--focus .discover__head {

@@ -51,7 +51,7 @@ export default function Hero({ content }) {
           </Reveal>
 
           <Reveal className="hero__actions" delay={0.24}>
-            <Button to={content.primaryCta.to} variant="primary" size="lg">
+            <Button to={content.primaryCta.to} variant="primary" size="lg" className="hero__discover-cta">
               {content.primaryCta.label}
               <ArrowRight size={18} aria-hidden="true" />
             </Button>

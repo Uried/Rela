@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { BookOpen, Compass, FileText, Globe, Leaf, Luggage, Plane, Search, SlidersHorizontal, Stamp, Ticket } from "lucide-react";
 import SwipeCard from "../components/discover/SwipeCard";
 import FilterBar from "../components/discover/FilterBar";
 import Button from "../components/common/Button";
@@ -71,6 +71,29 @@ export default function Decouvrir() {
 
   return (
     <div className="discover discover--focus">
+      <div className="discovery-scenery" aria-hidden="true">
+        <span className="discovery-scenery__shape discovery-scenery__passport"><BookOpen /><Stamp /></span>
+        <span className="discovery-scenery__shape discovery-scenery__document"><FileText /></span>
+        <span className="discovery-scenery__shape discovery-scenery__plane"><Plane /></span>
+        <span className="discovery-scenery__shape discovery-scenery__leaf"><Leaf /></span>
+        <span className="discovery-scenery__bubble discovery-scenery__bubble--one" />
+        <span className="discovery-scenery__bubble discovery-scenery__bubble--two" />
+        <span className="discovery-scenery__bubble discovery-scenery__bubble--three" />
+        <span className="discovery-scenery__diamond" />
+        <span className="discovery-scenery__shape discovery-scenery__suitcase"><Luggage /></span>
+        <span className="discovery-scenery__shape discovery-scenery__globe"><Globe /></span>
+        <span className="discovery-scenery__shape discovery-scenery__ticket"><Ticket /></span>
+        <span className="discovery-scenery__shape discovery-scenery__compass"><Compass /></span>
+        {["one", "two"].map((variant) => (
+          <span key={variant} className={`discovery-scenery__shape discovery-scenery__maple discovery-scenery__maple--${variant}`}>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeLinejoin="round" focusable="false">
+              <path d="M50 7 59 27 69 20 66 43 83 35 80 48 94 49 72 69 76 79 55 76 55 94 45 94 45 76 24 79 28 69 6 49 20 48 17 35 34 43 31 20 41 27Z" />
+            </svg>
+          </span>
+        ))}
+        <span className="discovery-scenery__bubble discovery-scenery__bubble--four" />
+        <span className="discovery-scenery__bubble discovery-scenery__bubble--five" />
+      </div>
       <header className="container discover__head">
         <h1 className="discover__title">{F.title}</h1>
         <p className="discover__lead">{F.subtitle}</p>
