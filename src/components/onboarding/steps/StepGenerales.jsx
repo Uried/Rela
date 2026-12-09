@@ -1,11 +1,14 @@
 import ChipGroup from "../../form/ChipGroup";
 import SelectField from "../../form/SelectField";
 import TextField from "../../form/TextField";
+import RequesterBadge from "../../common/RequesterBadge";
+import RequesterTypeCards from "../RequesterTypeCards";
 import {
   COUNTRIES,
   MARITAL_STATUS,
   SEXES,
 } from "../../../data/onboardingContent";
+import { REQUESTER_TEXT } from "../../../data/requesterContent";
 import { computeAge } from "../../../utils/profileValidation";
 import "../onboarding.css";
 
@@ -14,6 +17,30 @@ export default function StepGenerales({ data, update, touch, errors, touched }) 
 
   return (
     <div className="ob-form">
+      {data.typeRequerant ? (
+        <div className="ob-requerant">
+          <RequesterBadge type={data.typeRequerant} />
+          <p className="ob-requerant__note">
+            Type de profil choisi à l'inscription — modifiable depuis les
+            paramètres de votre espace.
+          </p>
+        </div>
+      ) : (
+        <div className="ob-requerant ob-requerant--choose">
+          <p className="ob-requerant__title">{REQUESTER_TEXT.stepTitle}</p>
+          <p className="ob-requerant__note">{REQUESTER_TEXT.stepSub}</p>
+          <RequesterTypeCards
+            value={data.typeRequerant}
+            onChange={(v) => {
+              update("typeRequerant", v);
+              touch("typeRequerant");
+            }}
+            error={errors.typeRequerant}
+            touched={touched.typeRequerant}
+          />
+        </div>
+      )}
+
       <TextField
         id="pseudo"
         label="Pseudo"

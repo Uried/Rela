@@ -814,6 +814,55 @@
   color: var(--danger);
 }
 
+/* ── Complétude : éléments manquants ────────────────────── */
+
+.db-missing {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 1.1rem;
+  padding: 1rem 1.15rem;
+  border: 1px dashed var(--line-strong, var(--line));
+  border-radius: var(--radius-md);
+  background: var(--stone-100);
+}
+
+.db-missing__title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.db-missing__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.db-missing__list li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.db-missing .btn {
+  align-self: flex-start;
+}
+
+.db-form-note {
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
 @media (min-width: 48.01rem) and (max-width: 75rem) {
   .req {
     grid-template-columns: minmax(0, 1fr) auto;

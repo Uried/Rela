@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { computeAge } from "../../utils/profileValidation";
+import RequesterBadge from "../common/RequesterBadge";
 import "./onboarding.css";
 
 const has = (v) => v !== undefined && v !== null && String(v).trim() !== "";
@@ -71,6 +72,7 @@ export default function ProfilePreview({ data, onClose }) {
                 {has(data.ville) && ` · ${data.ville}`}
                 {has(data.paysResidence) && `, ${data.paysResidence}`}
               </p>
+              <RequesterBadge type={data.typeRequerant} />
               {data.relationTypes.length > 0 && (
                 <ul className="pv__chips">
                   {data.relationTypes.map((r) => (
@@ -83,6 +85,34 @@ export default function ProfilePreview({ data, onClose }) {
 
           {has(data.presentation) && (
             <p className="pv__presentation">{data.presentation}</p>
+          )}
+
+          {(data.centresInteret?.length > 0 ||
+            data.competences?.length > 0 ||
+            has(data.objectifs)) && (
+            <div className="pv__section">
+              <p className="pv__section-title">
+                <User size={15} aria-hidden="true" />
+                Centres d'intérêt & objectifs
+              </p>
+              {data.centresInteret?.length > 0 && (
+                <ul className="pv__chips pv__chips--soft">
+                  {data.centresInteret.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              )}
+              {data.competences?.length > 0 && (
+                <ul className="pv__chips pv__chips--soft">
+                  {data.competences.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              )}
+              {has(data.objectifs) && (
+                <p className="pv__text">{data.objectifs}</p>
+              )}
+            </div>
           )}
 
           <div className="pv__section">

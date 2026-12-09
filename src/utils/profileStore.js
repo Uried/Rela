@@ -30,28 +30,70 @@ export function patchProfileData(patch) {
   return next;
 }
 
-const COMPLETENESS_CHECKS = [
-  "pseudo",
-  "birthDate",
-  "sexe",
-  "paysResidence",
-  "ville",
-  "situationMatrimoniale",
-  "niveauEtudes",
-  "domaineFormation",
-  "domaineProfessionnel",
-  "niveauFrancais",
-  "niveauAnglais",
-  "province",
-  "avancement",
-  "presentation",
+const COMPLETENESS_FIELDS = [
+  { key: "pseudo", label: "Pseudo" },
+  { key: "birthDate", label: "Date de naissance" },
+  { key: "sexe", label: "Sexe" },
+  { key: "paysResidence", label: "Pays de résidence" },
+  { key: "ville", label: "Ville" },
+  { key: "situationMatrimoniale", label: "Situation matrimoniale" },
+  { key: "typeRequerant", label: "Type de profil" },
+  { key: "niveauEtudes", label: "Niveau d'études" },
+  { key: "domaineFormation", label: "Domaine de formation" },
+  { key: "domaineProfessionnel", label: "Domaine professionnel" },
+  { key: "niveauFrancais", label: "Niveau de français" },
+  { key: "niveauAnglais", label: "Niveau d'anglais" },
+  { key: "province", label: "Province envisagée" },
+  { key: "avancement", label: "Avancement du projet" },
+  { key: "presentation", label: "Présentation personnelle" },
 ];
 
+const COMPLETENESS_GROUPS = [
+  {
+    label: "Un diplôme",
+    check: (d) =>
+      Array.isArray(d.diplomes) && d.diplomes.some((x) => has(x?.intitule)),
+  },
+  {
+    label: "Une expérience professionnelle",
+    check: (d) =>
+      Array.isArray(d.experiences) && d.experiences.some((x) => has(x?.poste)),
+  },
+  {
+    label: "Type de mise en relation recherché",
+    check: (d) => Array.isArray(d.relationTypes) && d.relationTypes.length > 0,
+  },
+  {
+    label: "Centres d'intérêt",
+    check: (d) =>
+      Array.isArray(d.centresInteret) && d.centresInteret.length > 0,
+  },
+  {
+    label: "Compétences clés",
+    check: (d) => Array.isArray(d.competences) && d.competences.length > 0,
+  },
+  {
+    label: "Objectifs",
+    check: (d) => has(d.objectifs),
+  },
+];
+
+export function profileCompletenessDetail(data) {
+  if (!data) return { pct: 0, missing: COMPLETENESS_FIELDS.map((f) => f.label) };
+  const missing = COMPLETENESS_FIELDS.filter((f) => !has(data[f.key])).map(
+    (f) => f.label,
+  );
+  const missingGroups = COMPLETENESS_GROUPS.filter((g) => !g.check(data)).map(
+    (g) => g.label,
+  );
+  const total = COMPLETENESS_FIELDS.length + COMPLETENESS_GROUPS.length;
+  const done = total - missing.length - missingGroups.length;
+  return {
+    pct: Math.round((done / total) * 100),
+    missing: [...missing, ...missingGroups],
+  };
+}
+
 export function profileCompleteness(data) {
-  if (!data) return 0;
-  let done = COMPLETENESS_CHECKS.filter((k) => has(data[k])).length;
-  if (Array.isArray(data.diplomes) && data.diplomes.some((d) => has(d?.intitule))) done += 1;
-  if (Array.isArray(data.experiences) && data.experiences.some((e) => has(e?.poste))) done += 1;
-  if (Array.isArray(data.relationTypes) && data.relationTypes.length > 0) done += 1;
-  return Math.round((done / (COMPLETENESS_CHECKS.length + 3)) * 100);
+  return profileCompletenessDetail(data).pct;
 }

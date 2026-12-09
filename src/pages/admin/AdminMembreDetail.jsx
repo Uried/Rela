@@ -11,13 +11,15 @@ import {
   User,
 } from "lucide-react";
 import StatusPill from "../../components/admin/StatusPill";
+import RequesterBadge from "../../components/common/RequesterBadge";
+import { REQUESTER_LABELS } from "../../data/requesterContent";
 import { useAdmin } from "../../context/AdminContext";
 import {
   ACCOUNT_STATUSES,
   ADMIN_TEXT,
   PROFILE_STATUSES,
 } from "../../data/adminContent";
-import { CONTACT_GRANTS } from "../../data/onboardingContent";
+import { TERMS_SHARING } from "../../data/authContent";
 import { requestStatusMeta } from "../../utils/requestStatus";
 import { formatDate, formatDateTime } from "../../utils/format";
 import { ROUTES } from "../../routes/routes";
@@ -84,6 +86,7 @@ export default function AdminMembreDetail() {
           <StatusPill tone={PROFILE_STATUSES[m.profileStatus]?.tone}>
             Profil : {PROFILE_STATUSES[m.profileStatus]?.label}
           </StatusPill>
+          <RequesterBadge type={m.typeRequerant} />
         </div>
       </header>
 
@@ -111,6 +114,7 @@ export default function AdminMembreDetail() {
           <Row label="Âge" value={`${m.age} ans`} />
           <Row label="Sexe" value={m.sexe} />
           <Row label="Situation" value={m.situationMatrimoniale} />
+          <Row label="Type de profil" value={REQUESTER_LABELS[m.typeRequerant]} />
           <Row label="Niveau d'études" value={m.niveauEtudes} />
           <Row label="Mise en relation recherchée" value={m.relationTypes.join(", ")} />
         </dl>
@@ -177,28 +181,11 @@ export default function AdminMembreDetail() {
 
       <section className="ablock ablock--private">
         <h2 className="ablock__title">
-          <Lock size={14} aria-hidden="true" /> Confidentialité — autorisations
+          <Lock size={14} aria-hidden="true" /> {TERMS_SHARING.title}
         </h2>
-        <ul className="agrants">
-          {CONTACT_GRANTS.map((g) => (
-            <li key={g.key}>
-              <span>{g.label}</span>
-              <StatusPill tone={m.consentGrants?.[g.key] ? "success" : "neutral"}>
-                {m.consentGrants?.[g.key] ? "Autorisé" : "Non autorisé"}
-              </StatusPill>
-            </li>
-          ))}
-        </ul>
-        {m.consentHistory?.length > 0 && (
-          <ul className="adlist adlist--history">
-            {m.consentHistory.map((h, i) => (
-              <li key={i}>
-                {h.action}
-                <span>{h.at}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+        {TERMS_SHARING.rules.map((rule) => (
+          <p key={rule} className="ablock__note">{rule}</p>
+        ))}
       </section>
 
       <section className="ablock">

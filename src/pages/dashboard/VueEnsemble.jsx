@@ -37,8 +37,6 @@ export default function VueEnsemble() {
                 {[profile.ville, profile.paysResidence]
                   .filter(Boolean)
                   .join(", ") || "Résidence non renseignée"}
-                {" · "}
-                {profile.profileVisible ? "Profil visible" : "Profil masqué"}
               </p>
             </div>
             <div className="db-profile__progress">

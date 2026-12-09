@@ -1,3 +1,23 @@
+export const SWIPE_CARD = {
+  profession: "Profession", education: "Études", experience: "Expérience · périodes déclarées",
+  french: "Français", english: "Anglais", project: "Projet Canada", crs: "Score CRS déclaré",
+  unverified: "Non vérifié", years: "ans", empty: "Non renseigné", view: "Voir le profil →",
+  favorite: "Ajouter ou retirer des favoris", like: "Liker", liked: "Liké", pass: "Passer",
+  hint: "Balayez à droite pour liker, à gauche pour passer.",
+  last: "Dernier profil — le prochain balayage reprend au début de la sélection.",
+};
+
+export const DISCOVERY_FOCUS = {
+  title: "Découvrir les profils",
+  subtitle: "Des parcours et des ambitions pour construire votre projet Canada.",
+  search: "Rechercher",
+  counter: (current, total) => `Profil ${current} sur ${total}`,
+  skip: "Passer ce profil",
+  previous: "← Précédent",
+  next: "Suivant →",
+  navigation: "Navigation entre les profils",
+};
+
 export const DISCOVER = {
   eyebrow: "Découverte",
   title: "Des profils qui partagent",
@@ -20,6 +40,7 @@ export const DISCOVER = {
     domaine: "Domaine professionnel",
     etudes: "Niveau d'études",
     avancement: "Avancement du projet",
+    typeRequerant: "Type de profil",
   },
   card: {
     fr: "FR",
@@ -63,6 +84,10 @@ export const PROFILE_DETAIL = {
     crs: "Score CRS",
     crsNote: "déclaré par le membre, non vérifié",
     relation: "Mise en relation recherchée",
+    typeRequerant: "Type de profil",
+    centresInteret: "Centres d'intérêt",
+    competences: "Compétences clés",
+    objectifs: "Objectifs",
   },
   askContact: "Demander les coordonnées",
 };

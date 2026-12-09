@@ -13,6 +13,7 @@ import {
   User,
 } from "lucide-react";
 import Button from "../components/common/Button";
+import RequesterBadge from "../components/common/RequesterBadge";
 import RequestModal from "../components/payment/RequestModal";
 import { MEMBERS } from "../data/members";
 import { PROFILE_DETAIL as T } from "../data/discoverContent";
@@ -87,6 +88,7 @@ export default function ProfilDetail() {
               {member.pseudo}
               <span> · {member.age} ans</span>
             </h1>
+            <RequesterBadge type={member.typeRequerant} />
             <p className="pd__meta">
               <MapPin size={14} aria-hidden="true" />
               {member.ville}, {member.paysResidence}
@@ -140,10 +142,55 @@ export default function ProfilDetail() {
             <dl className="pd__facts">
               <div><dt>{T.labels.age}</dt><dd>{member.age} ans</dd></div>
               <div><dt>{T.labels.sexe}</dt><dd>{member.sexe}</dd></div>
+              {member.typeRequerant && (
+                <div>
+                  <dt>{T.labels.typeRequerant}</dt>
+                  <dd>
+                    <RequesterBadge type={member.typeRequerant} />
+                  </dd>
+                </div>
+              )}
               <div><dt>{T.labels.residence}</dt><dd>{member.ville}, {member.paysResidence}</dd></div>
               <div><dt>{T.labels.situation}</dt><dd>{member.situationMatrimoniale}</dd></div>
             </dl>
           </section>
+
+          {(member.centresInteret?.length > 0 ||
+            member.competences?.length > 0 ||
+            has(member.objectifs)) && (
+            <section className="pd__block pd__block--wide">
+              <h2 className="pd__block-title">
+                <Heart size={15} aria-hidden="true" />
+                Centres d'intérêt & objectifs
+              </h2>
+              {member.centresInteret?.length > 0 && (
+                <>
+                  <p className="pd__fact-label">{T.labels.centresInteret}</p>
+                  <ul className="pd__chips pd__chips--soft">
+                    {member.centresInteret.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {member.competences?.length > 0 && (
+                <>
+                  <p className="pd__fact-label">{T.labels.competences}</p>
+                  <ul className="pd__chips pd__chips--soft">
+                    {member.competences.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {has(member.objectifs) && (
+                <>
+                  <p className="pd__fact-label">{T.labels.objectifs}</p>
+                  <p className="pd__text">{member.objectifs}</p>
+                </>
+              )}
+            </section>
+          )}
 
           <section className="pd__block">
             <h2 className="pd__block-title">

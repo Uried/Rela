@@ -1,0 +1,153 @@
+.reqtype__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.reqtype__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.35rem 1.3rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+
+.reqtype__card:hover {
+  border-color: var(--brand-600, var(--brand));
+}
+
+.reqtype__card--active {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 4%, var(--white));
+  box-shadow: 0 0 0 1px var(--brand);
+}
+
+.reqtype__check {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1.5px solid var(--line-strong, var(--line));
+  border-radius: 50%;
+  color: var(--white);
+}
+
+.reqtype__card--active .reqtype__check {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.reqtype__icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--brand) 8%, var(--white));
+  color: var(--brand);
+}
+
+.reqtype__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reqtype__desc {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.reqtype__criteria {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.reqtype__criteria li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.reqtype__criteria li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.reqtype__error {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--brand);
+}
+
+.reqtype__disclaimer {
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.reqtype--compact .reqtype__card {
+  padding: 1rem 1.1rem;
+}
+
+.reqtype--compact .reqtype__icon {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+@media (max-width: 34rem) {
+  .reqtype__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Badge type de requérant ────────────────────────────── */
+
+.req-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.req-badge--principal {
+  background: color-mix(in srgb, var(--brand) 10%, var(--white));
+  color: var(--brand);
+}
+
+.req-badge--secondaire {
+  background: color-mix(in srgb, var(--ink) 8%, var(--white));
+  color: var(--ink);
+}

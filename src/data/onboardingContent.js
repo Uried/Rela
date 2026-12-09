@@ -64,7 +64,7 @@ export const ONBOARDING_STEPS = [
     short: "Confidentialité",
     icon: ShieldCheck,
     heading: "Ce qui reste privé",
-    sub: "Vos coordonnées ne sont jamais publiques. Choisissez précisément ce que vous autorisez à partager, et vérifiez l'aperçu de votre profil.",
+    sub: "Vos coordonnées ne sont jamais publiques. Consultez les règles de la plateforme définies dans les conditions d'utilisation et vérifiez l'aperçu de votre profil.",
   },
 ];
 

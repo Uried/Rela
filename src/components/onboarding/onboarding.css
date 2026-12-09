@@ -456,6 +456,94 @@
   color: var(--text-muted);
 }
 
+/* ── Type de requérant (rappel / choix) ─────────────────── */
+
+.ob-requerant {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.ob-requerant__note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.ob-requerant--choose {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ob-requerant__title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+/* ── Score CRS déclaré ──────────────────────────────────── */
+
+.ob-crs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.ob-crs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.ob-crs__title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ob-crs__status {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--stone-100);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ob-crs__warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.ob-crs__warning svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--brand);
+}
+
 .ob-row--three {
   grid-template-columns: repeat(3, 1fr);
 }
@@ -670,6 +758,11 @@
   background: var(--paper);
   box-shadow: var(--shadow-lift);
   animation: pv-up 0.35s var(--ease);
+  scrollbar-width: none;
+}
+
+.pv::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes pv-up {

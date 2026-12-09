@@ -27,6 +27,7 @@ const INITIAL_DATA = {
   paysResidence: "",
   ville: "",
   situationMatrimoniale: "",
+  typeRequerant: "",
   niveauEtudes: "",
   domaineFormation: "",
   diplomes: [],
@@ -43,9 +44,9 @@ const INITIAL_DATA = {
   crs: "",
   presentation: "",
   relationTypes: [],
-  consentGrants: { phone: false, email: false, other: false },
-  consentHistory: [],
-  profileVisible: true,
+  centresInteret: [],
+  competences: [],
+  objectifs: "",
 };
 
 const STEP_COMPONENTS = [

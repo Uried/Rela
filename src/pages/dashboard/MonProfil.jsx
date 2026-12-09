@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { Eye, EyeOff, FileText, Pencil, ShieldCheck } from "lucide-react";
+import { Eye, FileText, Pencil, ShieldCheck } from "lucide-react";
 import Button from "../../components/common/Button";
 import EmptyState from "../../components/dashboard/EmptyState";
 import ProfilePreview from "../../components/onboarding/ProfilePreview";
-import { loadProfileData, profileCompleteness } from "../../utils/profileStore";
+import RequesterBadge from "../../components/common/RequesterBadge";
+import {
+  loadProfileData,
+  profileCompletenessDetail,
+} from "../../utils/profileStore";
 import { computeAge } from "../../utils/profileValidation";
 import { ROUTES } from "../../routes/routes";
 
@@ -40,7 +44,7 @@ export default function MonProfil() {
     );
   }
 
-  const completeness = profileCompleteness(data);
+  const { pct: completeness, missing } = profileCompletenessDetail(data);
   const age = computeAge(data.birthDate);
 
   return (
@@ -59,6 +63,7 @@ export default function MonProfil() {
               {data.pseudo || "—"}
               {age !== null && `, ${age} ans`}
             </p>
+            <RequesterBadge type={data.typeRequerant} />
             <p className="db-profile__meta">
               {[data.ville, data.paysResidence].filter(Boolean).join(", ")}
             </p>
@@ -71,6 +76,22 @@ export default function MonProfil() {
             <span className="db-profile__hint">Complétude</span>
           </div>
         </div>
+
+        {missing.length > 0 && (
+          <div className="db-missing">
+            <p className="db-missing__title">
+              Éléments à compléter ({missing.length})
+            </p>
+            <ul className="db-missing__list">
+              {missing.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+            <Button variant="secondary" size="sm" to={ROUTES.createProfile}>
+              Compléter mon profil
+            </Button>
+          </div>
+        )}
 
         <dl className="db-rows">
           <Row label="Sexe" value={data.sexe} />
@@ -90,15 +111,6 @@ export default function MonProfil() {
         </dl>
 
         <div className="db-visibility">
-          {data.profileVisible ? (
-            <span className="db-visibility__pill">
-              <Eye size={14} aria-hidden="true" /> Profil visible
-            </span>
-          ) : (
-            <span className="db-visibility__pill db-visibility__pill--off">
-              <EyeOff size={14} aria-hidden="true" /> Profil masqué
-            </span>
-          )}
           <p className="db-visibility__note">
             <ShieldCheck size={13} aria-hidden="true" />
             Vos coordonnées ne font jamais partie des informations publiques.

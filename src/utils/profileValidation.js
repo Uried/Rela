@@ -25,6 +25,7 @@ function validateGenerales(d) {
   errors.paysResidence = req(d.paysResidence);
   errors.ville = req(d.ville);
   errors.situationMatrimoniale = req(d.situationMatrimoniale);
+  errors.typeRequerant = req(d.typeRequerant);
   return errors;
 }
 

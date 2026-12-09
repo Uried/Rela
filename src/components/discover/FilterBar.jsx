@@ -7,7 +7,10 @@ import {
   SEXES,
   STUDY_LEVELS,
 } from "../../data/onboardingContent";
+import { REQUESTER_LABELS } from "../../data/requesterContent";
 import { DISCOVER } from "../../data/discoverContent";
+
+const TYPE_OPTIONS = Object.values(REQUESTER_LABELS);
 
 export default function FilterBar({
   draft,
@@ -69,6 +72,14 @@ export default function FilterBar({
           onChange={set("etudes")}
           options={STUDY_LEVELS}
           emptyOption="Tous niveaux"
+        />
+        <SelectField
+          id="fType"
+          label={DISCOVER.fields.typeRequerant}
+          value={draft.typeRequerant}
+          onChange={set("typeRequerant")}
+          options={TYPE_OPTIONS}
+          emptyOption="Tous"
         />
         <SelectField
           id="fAvancement"

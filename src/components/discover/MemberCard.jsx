@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Bookmark, Briefcase, GraduationCap, Heart, MapPin } from "lucide-react";
 import { DISCOVER } from "../../data/discoverContent";
+import RequesterBadge from "../common/RequesterBadge";
 import { useApp } from "../../context/AppContext";
 import { cn } from "../../utils/cn";
 import "./membercard.css";
@@ -26,6 +27,7 @@ export default function MemberCard({ member }) {
           <span className="mcard__age">{member.age} ans</span>
         </div>
         <h3 className="mcard__name"><Link to={profilePath}>{member.pseudo}</Link></h3>
+        <RequesterBadge type={member.typeRequerant} className="mcard__type" />
         <p className="mcard__loc">
           <MapPin size={13} aria-hidden="true" />
           {member.ville}, {member.paysResidence}

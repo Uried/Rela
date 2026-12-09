@@ -32,7 +32,7 @@ export const REQUEST_MODAL = {
   intro: (pseudo) =>
     `Vous êtes sur le point de demander les coordonnées de ${pseudo}.`,
   rules: [
-    "Seules les coordonnées que ce membre a autorisées pourront être transmises.",
+    "Les coordonnées renseignées pourront être communiquées selon les conditions d'utilisation de la plateforme.",
     "Après confirmation effective du paiement, elles seront envoyées à votre adresse e-mail — elles ne sont jamais affichées sur la plateforme.",
     "Le membre concerné recevra une notification par e-mail indiquant votre pseudo.",
     "Vos propres coordonnées ne seront pas communiquées automatiquement.",
@@ -84,7 +84,7 @@ export const PAYMENT_PAGE = {
     },
     nextTitle: "Prochaine étape",
     nextText:
-      "Après vérification réelle, les coordonnées que le membre a autorisées seront envoyées à votre adresse e-mail, et le membre sera notifié de votre pseudo.",
+      "Après vérification réelle du paiement, les coordonnées prévues par les conditions d'utilisation seront envoyées à votre adresse e-mail, et le membre sera notifié de votre pseudo.",
     cta: "Voir mes demandes",
   },
   failed: {

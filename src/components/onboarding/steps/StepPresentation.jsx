@@ -1,5 +1,9 @@
 import ChipGroup from "../../form/ChipGroup";
 import TextAreaField from "../../form/TextAreaField";
+import {
+  INTEREST_OPTIONS,
+  SKILL_OPTIONS,
+} from "../../../data/requesterContent";
 import { RELATION_TYPES } from "../../../data/onboardingContent";
 import "../onboarding.css";
 
@@ -25,6 +29,36 @@ export default function StepPresentation({
         placeholder="Ex. : Comptable à Abidjan, je prépare mon projet d'installation au Canada depuis deux ans…"
         rows={5}
         maxLength={700}
+      />
+
+      <ChipGroup
+        id="centresInteret"
+        label="Centres d'intérêt"
+        optional
+        options={INTEREST_OPTIONS}
+        value={data.centresInteret}
+        onChange={(v) => update("centresInteret", v)}
+      />
+
+      <ChipGroup
+        id="competences"
+        label="Compétences clés"
+        optional
+        options={SKILL_OPTIONS}
+        value={data.competences}
+        onChange={(v) => update("competences", v)}
+      />
+
+      <TextAreaField
+        id="objectifs"
+        label="Vos objectifs"
+        optional
+        value={data.objectifs}
+        onChange={(e) => update("objectifs", e.target.value)}
+        hint="Ce que vous souhaitez construire au Canada, en une ou deux phrases."
+        placeholder="Ex. : M'installer durablement, fonder une famille et développer ma carrière…"
+        rows={3}
+        maxLength={400}
       />
 
       <ChipGroup

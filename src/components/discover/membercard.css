@@ -52,6 +52,7 @@
 .mcard__age { font-size: 0.75rem; color: var(--text-muted); padding-bottom: 0.3rem; }
 .mcard__name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.3; color: var(--ink); margin: 0; }
 .mcard__name a:hover { color: var(--brand); }
+.mcard__type { margin-top: 0.4rem; }
 .mcard__loc { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.35rem; font-size: 0.76rem; color: var(--text-muted); }
 .mcard__loc svg,
 .mcard__profession svg,

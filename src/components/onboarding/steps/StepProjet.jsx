@@ -1,4 +1,4 @@
-import { Flag } from "lucide-react";
+import { Flag, Info } from "lucide-react";
 import SelectField from "../../form/SelectField";
 import TextAreaField from "../../form/TextAreaField";
 import TextField from "../../form/TextField";
@@ -7,6 +7,7 @@ import {
   COMPLETION_TEXT,
   PROVINCES,
 } from "../../../data/onboardingContent";
+import { CRS_INFO } from "../../../data/requesterContent";
 import "../onboarding.css";
 
 export default function StepProjet({ data, update, touch, errors, touched }) {
@@ -51,19 +52,28 @@ export default function StepProjet({ data, update, touch, errors, touched }) {
         rows={3}
       />
 
-      <TextField
-        id="crs"
-        label="Score CRS"
-        optional
-        value={data.crs}
-        onChange={(e) => update("crs", e.target.value)}
-        onBlur={() => touch("crs")}
-        error={errors.crs}
-        touched={touched.crs}
-        inputMode="numeric"
-        hint="Information déclarative : saisissez votre score Entrée express si vous le connaissez. Il n'est pas vérifié automatiquement."
-        placeholder="Ex. : 478"
-      />
+      <div className="ob-crs">
+        <div className="ob-crs__head">
+          <p className="ob-crs__title">{CRS_INFO.title}</p>
+          <span className="ob-crs__status">{CRS_INFO.statusLabel}</span>
+        </div>
+        <TextField
+          id="crs"
+          label={CRS_INFO.fieldLabel}
+          optional
+          value={data.crs}
+          onChange={(e) => update("crs", e.target.value)}
+          onBlur={() => touch("crs")}
+          error={errors.crs}
+          touched={touched.crs}
+          inputMode="numeric"
+          placeholder="Ex. : 478"
+        />
+        <p className="ob-crs__warning">
+          <Info size={14} aria-hidden="true" />
+          {CRS_INFO.warning}
+        </p>
+      </div>
 
       <p className="ob-note">{COMPLETION_TEXT.mobilityNote}</p>
     </div>

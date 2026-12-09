@@ -1,24 +1,20 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Lock, LogOut, Power, Trash2 } from "lucide-react";
+import { Compass, Lock, LogOut, Power, Trash2 } from "lucide-react";
 import Button from "../../components/common/Button";
 import FormNotice from "../../components/form/FormNotice";
 import Modal from "../../components/common/Modal";
+import RequesterTypeCards from "../../components/onboarding/RequesterTypeCards";
+import { REQUESTER_TEXT } from "../../data/requesterContent";
 import PasswordField from "../../components/form/PasswordField";
 import PasswordRequirements from "../../components/form/PasswordRequirements";
-import ConsentGrants from "../../components/consent/ConsentGrants";
+import { TERMS_SHARING } from "../../data/authContent";
 import { SETTINGS_TEXT as T } from "../../data/dashboardContent";
 import { useApp } from "../../context/AppContext";
 import { ROUTES } from "../../routes/routes";
 import { isPasswordValid, required } from "../../utils/validation";
 import { loadProfileData, patchProfileData } from "../../utils/profileStore";
 import { cn } from "../../utils/cn";
-
-function formatNow() {
-  const d = new Date();
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
 
 const PWD_INITIAL = { current: "", next: "", confirm: "" };
 
@@ -29,16 +25,13 @@ export default function Parametres() {
   const [pwdTouched, setPwdTouched] = useState({});
   const [pwdDone, setPwdDone] = useState(false);
 
-  const [consent, setConsent] = useState(() => {
-    const d = loadProfileData() ?? {};
-    return {
-      grants: d.consentGrants ?? { phone: false, email: false, other: false },
-      history: d.consentHistory ?? [],
-    };
-  });
-
   const [confirm, setConfirm] = useState(null); // "deactivate" | "delete"
   const [accountDone, setAccountDone] = useState(null);
+
+  const [reqType, setReqType] = useState(
+    () => loadProfileData()?.typeRequerant ?? "",
+  );
+  const [reqSaved, setReqSaved] = useState(false);
 
   const pwdErrors = {
     current: pwdTouched.current && !required(pwd.current) ? "Requis" : null,
@@ -70,24 +63,6 @@ export default function Parametres() {
     setPwdTouched({});
   };
 
-  const toggleGrant = (grant, active) => {
-    const next = {
-      grants: { ...consent.grants, [grant.key]: active },
-      history: [
-        ...consent.history,
-        {
-          at: formatNow(),
-          action: `Partage « ${grant.label} » ${active ? "activé" : "désactivé"}`,
-        },
-      ],
-    };
-    setConsent(next);
-    patchProfileData({
-      consentGrants: next.grants,
-      consentHistory: next.history,
-    });
-  };
-
   const confirmAction = () => {
     setAccountDone(confirm);
     setConfirm(null);
@@ -98,7 +73,7 @@ export default function Parametres() {
       <header className="dbp__head">
         <h1 className="dbp__title">Paramètres du compte</h1>
         <p className="dbp__sub">
-          Gérez votre mot de passe, vos autorisations de partage et votre compte.
+          Gérez votre mot de passe, votre type de profil et votre compte.
         </p>
       </header>
 
@@ -157,14 +132,48 @@ export default function Parametres() {
 
       <section className="db-block">
         <h2 className="db-block__title">
+          <Compass size={15} aria-hidden="true" />
+          Type de profil
+        </h2>
+        <p className="db-form-note">{REQUESTER_TEXT.changeNote}</p>
+        <RequesterTypeCards
+          compact
+          value={reqType}
+          onChange={(v) => {
+            setReqType(v);
+            setReqSaved(false);
+          }}
+        />
+        <div className="db-actions">
+          <Button
+            size="sm"
+            disabled={!reqType}
+            onClick={() => {
+              patchProfileData({ typeRequerant: reqType });
+              setReqSaved(true);
+            }}
+          >
+            Enregistrer le type de profil
+          </Button>
+        </div>
+        {reqSaved && (
+          <FormNotice variant="success" title="Enregistré">
+            Votre type de profil a été mis à jour sur cet appareil.
+          </FormNotice>
+        )}
+      </section>
+
+      <section className="db-block">
+        <h2 className="db-block__title">
           <Lock size={15} aria-hidden="true" />
           {T.privacyTitle}
         </h2>
-        <ConsentGrants
-          grants={consent.grants}
-          history={consent.history}
-          onToggle={toggleGrant}
-        />
+        {TERMS_SHARING.rules.map((rule) => (
+          <p key={rule} className="db-form-note">{rule}</p>
+        ))}
+        <Button to={ROUTES.terms} variant="secondary" size="sm">
+          {TERMS_SHARING.linkLabel}
+        </Button>
       </section>
 
       <section className="db-block">
