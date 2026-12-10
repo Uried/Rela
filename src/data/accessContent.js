@@ -1,8 +1,11 @@
+export const ACTION_ACCESS = {
+  title: "Connectez-vous pour continuer",
+  text: "La consultation des profils est libre. Pour liker, enregistrer un favori ou demander des coordonnées, connectez-vous ou créez votre compte.",
+  login: "Se connecter",
+  signup: "Créer un compte",
+  cancel: "Continuer à découvrir",
+};
+
 export const ACCESS = {
-  title: "Accéder à mon compte",
-  login: "Connexion",
-  signup: "Inscription",
-  demo: "Démonstration locale — aucune authentification serveur.",
-  continue: "Accéder à la découverte",
-  back: "Retour à l'accès",
+  back: "Retour aux profils",
 };

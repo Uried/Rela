@@ -7,7 +7,7 @@ import { SWIPE_CARD as T } from "../../data/discoverContent";
 import "./swipe.css";
 
 export default function SwipeCard({ member, onAdvance, last }) {
-  const { isLiked, toggleLike, isFavorite, toggleFavorite } = useApp();
+  const { isLiked, toggleLike, isFavorite, toggleFavorite, requireMemberAction } = useApp();
   const start = useRef(null);
   const timer = useRef(null);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -32,6 +32,10 @@ export default function SwipeCard({ member, onAdvance, last }) {
 
   const act = (direction) => {
     if (leaving) return;
+    if (direction === "right" && !requireMemberAction()) {
+      setOffset(0);
+      return;
+    }
     choose(direction);
     timer.current = window.setTimeout(() => {
       setLeaving("");

@@ -1,7 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import PageLayout from "../components/layout/PageLayout";
 import AuthLayout from "../components/layout/AuthLayout";
-import Access from "../pages/Access";
 import MemberGate from "./MemberGate";
 import Inscription from "../pages/Inscription";
 import Connexion from "../pages/Connexion";
@@ -41,7 +40,6 @@ export default function AppRoutes() {
         <Route path={ROUTES.login} element={<Connexion />} />
       </Route>
 
-      <Route path={ROUTES.home} element={<Access />} />
       <Route element={<MemberGate />}>
         <Route path={ROUTES.createProfile} element={<CreerProfil />} />
       </Route>
@@ -59,9 +57,10 @@ export default function AppRoutes() {
       </Route>
 
       <Route element={<PageLayout />}>
-        <Route element={<MemberGate requireComplete />}>
+        <Route path={ROUTES.home} element={<Decouvrir />} />
         <Route path={ROUTES.profiles} element={<Decouvrir />} />
         <Route path={ROUTES.profileDetail} element={<ProfilDetail />} />
+        <Route element={<MemberGate requireComplete />}>
         <Route path={ROUTES.payment} element={<Paiement />} />
         <Route path={ROUTES.dashboard} element={<DashboardLayout />}>
           <Route index element={<VueEnsemble />} />

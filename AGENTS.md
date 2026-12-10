@@ -39,11 +39,14 @@ CSS personnalisé (pas de framework CSS), Lucide React, GSAP.
 - Animations : composant `components/common/Reveal.jsx` (GSAP ScrollTrigger,
   respecte prefers-reduced-motion). Ne pas appliquer de transform CSS sur un
   élément animé par Reveal — utiliser un enfant interne ou des marges.
-- Entrée applicative `/` : `pages/Access.jsx`, sans landing marketing.
-  Visiteur → accès minimal ; session simulée + profil incomplet → wizard ;
-  profil valide et `finalizedAt` renseigné → `/decouvrir`.
-- Gardes frontend : `routes/MemberGate.jsx`. Les paramètres restent accessibles
-  aux sessions avec profil incomplet. Administration démo distincte, non sécurisée.
+- `/` et `/decouvrir` affichent la découverte publique ; les fiches `/profil/:id`
+  sont également publiques, sans coordonnées privées. Aucune landing marketing.
+- Actions like/favori/demande : `requireMemberAction` dans `AppContext` ouvre une
+  invitation connexion/inscription sans session, ou mène au wizard si incomplet.
+  Après connexion : profil valide et `finalizedAt` → découverte, sinon finalisation.
+- Gardes frontend : `routes/MemberGate.jsx` pour paiement et espace personnel.
+  Les paramètres restent accessibles aux sessions avec profil incomplet.
+  Administration démo distincte, non sécurisée.
 - État de profil partagé : `utils/profileStore.js` + `hooks/useProfileData.js`.
   Utiliser `saveProfileDraft` / `patchProfileData` pour notifier les consommateurs.
   Le contrôle d'accès au parcours utilise `profileEntryStep` (validations du wizard),

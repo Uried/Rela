@@ -35,6 +35,7 @@ export default function ProfilDetail() {
     toggleFavorite,
     recordView,
     createRequest,
+    requireMemberAction,
   } = useApp();
   const [askOpen, setAskOpen] = useState(false);
 
@@ -118,7 +119,7 @@ export default function ProfilDetail() {
               <Bookmark size={15} fill={fav ? "currentColor" : "none"} aria-hidden="true" />
               {fav ? "Favori" : "Favoris"}
             </button>
-            <Button onClick={() => setAskOpen(true)}>
+            <Button onClick={() => { if (requireMemberAction()) setAskOpen(true); }}>
               <Lock size={15} aria-hidden="true" />
               {T.askContact}
             </Button>

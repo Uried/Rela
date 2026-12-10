@@ -1,6 +1,0 @@
-.access-shell { min-height: 100svh; display: flex; flex-direction: column; background: var(--paper); }
-.access { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 3rem var(--gutter); }
-.access__panel { width: min(100%, 28rem); padding: clamp(1.4rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); text-align: center; }
-.access__panel h1 { font-size: clamp(1.3rem, 4vw, 1.7rem); }
-.access__actions { display: grid; gap: 0.8rem; margin-top: 1.5rem; }
-.access__panel p { margin-top: 1.5rem; font-size: 0.75rem; color: var(--text-muted); }

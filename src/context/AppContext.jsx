@@ -15,6 +15,13 @@ import {
 } from "../data/dashboardData";
 import { PAYMENT_AMOUNT } from "../data/paymentContent";
 import { clearSession, getSession, saveSession } from "../utils/session";
+import { useNavigate } from "react-router-dom";
+import { loadProfileData } from "../utils/profileStore";
+import { profileEntryStep } from "../utils/profileValidation";
+import { ROUTES } from "../routes/routes";
+import { ACTION_ACCESS } from "../data/accessContent";
+import Modal from "../components/common/Modal";
+import Button from "../components/common/Button";
 
 const AppContext = createContext(null);
 const ACTIONS_KEY = "rela.actions.v1";
@@ -37,7 +44,21 @@ const memberName = (id) =>
   MEMBERS.find((m) => m.id === id)?.pseudo ?? "un membre";
 
 export function AppProvider({ children }) {
+  const navigate = useNavigate();
+  const [accessOpen, setAccessOpen] = useState(false);
   const [user, setUser] = useState(() => getSession());
+  const requireMemberAction = useCallback(() => {
+    if (!user) {
+      setAccessOpen(true);
+      return false;
+    }
+    const step = profileEntryStep(loadProfileData());
+    if (step !== null) {
+      navigate(`${ROUTES.createProfile}?etape=${step}`);
+      return false;
+    }
+    return true;
+  }, [user, navigate]);
   const [likes, setLikes] = useState(() => readJson(ACTIONS_KEY).likes ?? []);
   const [favorites, setFavorites] = useState(
     () => readJson(ACTIONS_KEY).favorites ?? [],
@@ -111,6 +132,7 @@ export function AppProvider({ children }) {
 
   const toggleLike = useCallback(
     (id) => {
+      if (!requireMemberAction()) return false;
       const adding = !likes.includes(id);
       setLikes((l) => toggle(l, id));
       pushHistory(
@@ -118,11 +140,12 @@ export function AppProvider({ children }) {
         `${adding ? "Like envoyé à" : "Like retiré de"} ${memberName(id)}`,
       );
     },
-    [likes, pushHistory],
+    [likes, pushHistory, requireMemberAction],
   );
 
   const toggleFavorite = useCallback(
     (id) => {
+      if (!requireMemberAction()) return false;
       const adding = !favorites.includes(id);
       setFavorites((f) => toggle(f, id));
       pushHistory(
@@ -130,19 +153,19 @@ export function AppProvider({ children }) {
         `${adding ? "Profil ajouté aux favoris" : "Profil retiré des favoris"} : ${memberName(id)}`,
       );
     },
-    [favorites, pushHistory],
+    [favorites, pushHistory, requireMemberAction],
   );
 
   const recordView = useCallback(
     (id) => {
-      if (!MEMBERS.some((m) => m.id === id)) return;
+      if (!user || !MEMBERS.some((m) => m.id === id)) return;
       setViews((v) => {
         const rest = v.filter((x) => x.id !== id);
         return [{ id, at: new Date().toISOString() }, ...rest].slice(0, 30);
       });
       pushHistory("view", `Profil consulté : ${memberName(id)}`);
     },
-    [pushHistory],
+    [pushHistory, user],
   );
 
   const updateRequest = useCallback((id, patch) => {
@@ -153,6 +176,7 @@ export function AppProvider({ children }) {
 
   const createRequest = useCallback(
     (targetId) => {
+      if (!requireMemberAction()) return null;
       const member = MEMBERS.find((m) => m.id === targetId);
       if (!member) return null;
       const request = {
@@ -171,7 +195,7 @@ export function AppProvider({ children }) {
       pushHistory("request", `Demande de coordonnées envoyée pour ${member.pseudo}`);
       return request.id;
     },
-    [pushHistory],
+    [pushHistory, requireMemberAction],
   );
 
   const markRequestPaid = useCallback(
@@ -245,8 +269,9 @@ export function AppProvider({ children }) {
       favorites,
       toggleLike,
       toggleFavorite,
-      isLiked: (id) => likes.includes(id),
-      isFavorite: (id) => favorites.includes(id),
+      requireMemberAction,
+      isLiked: (id) => Boolean(user) && likes.includes(id),
+      isFavorite: (id) => Boolean(user) && favorites.includes(id),
       views,
       recordView,
       history,
@@ -269,6 +294,7 @@ export function AppProvider({ children }) {
       favorites,
       toggleLike,
       toggleFavorite,
+      requireMemberAction,
       views,
       recordView,
       history,
@@ -284,7 +310,22 @@ export function AppProvider({ children }) {
     ],
   );
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+  return (
+    <AppContext.Provider value={value}>
+      {children}
+      {accessOpen && (
+        <Modal label={ACTION_ACCESS.title} onClose={() => setAccessOpen(false)}>
+          <h2>{ACTION_ACCESS.title}</h2>
+          <p style={{ marginBlock: "1rem" }}>{ACTION_ACCESS.text}</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+            <Button to={ROUTES.login} onClick={() => setAccessOpen(false)}>{ACTION_ACCESS.login}</Button>
+            <Button to={ROUTES.signup} variant="secondary" onClick={() => setAccessOpen(false)}>{ACTION_ACCESS.signup}</Button>
+            <Button variant="ghost" onClick={() => setAccessOpen(false)}>{ACTION_ACCESS.cancel}</Button>
+          </div>
+        </Modal>
+      )}
+    </AppContext.Provider>
+  );
 }
 
 export function useApp() {

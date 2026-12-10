@@ -12,7 +12,7 @@ export default function Navbar() {
   const location = useLocation();
   const [openAt, setOpenAt] = useState(null);
   const open = openAt === location.key;
-  const links = user ? NAV_LINKS : ACCOUNT_LINKS;
+  const links = user ? NAV_LINKS : [NAV_LINKS[0], ...ACCOUNT_LINKS];
 
   useEffect(() => {
     if (!open) return;

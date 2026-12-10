@@ -8,6 +8,7 @@ import Button from "../components/common/Button";
 import { FIELD_ERRORS, LOGIN_FORM } from "../data/authContent";
 import { useApp } from "../context/AppContext";
 import { loadProfileData } from "../utils/profileStore";
+import { profileEntryStep } from "../utils/profileValidation";
 import { ROUTES } from "../routes/routes";
 import { isEmail, required } from "../utils/validation";
 import "./auth.css";
@@ -49,7 +50,8 @@ export default function Connexion() {
         pseudo: draft?.pseudo ?? values.email.split("@")[0],
         email: values.email,
       });
-      navigate(ROUTES.home, { replace: true });
+      const step = profileEntryStep(draft);
+      navigate(step === null ? ROUTES.profiles : `${ROUTES.createProfile}?etape=${step}`, { replace: true });
     }, 700);
   };
 
