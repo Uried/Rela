@@ -1,7 +1,8 @@
 import { Route, Routes } from "react-router-dom";
 import PageLayout from "../components/layout/PageLayout";
 import AuthLayout from "../components/layout/AuthLayout";
-import Home from "../pages/Home";
+import Access from "../pages/Access";
+import MemberGate from "./MemberGate";
 import Inscription from "../pages/Inscription";
 import Connexion from "../pages/Connexion";
 import CreerProfil from "../pages/CreerProfil";
@@ -40,7 +41,10 @@ export default function AppRoutes() {
         <Route path={ROUTES.login} element={<Connexion />} />
       </Route>
 
-      <Route path={ROUTES.createProfile} element={<CreerProfil />} />
+      <Route path={ROUTES.home} element={<Access />} />
+      <Route element={<MemberGate />}>
+        <Route path={ROUTES.createProfile} element={<CreerProfil />} />
+      </Route>
 
       <Route path={ROUTES.admin} element={<AdminLayout />}>
         <Route index element={<AdminVueEnsemble />} />
@@ -55,7 +59,7 @@ export default function AppRoutes() {
       </Route>
 
       <Route element={<PageLayout />}>
-        <Route index element={<Home />} />
+        <Route element={<MemberGate requireComplete />}>
         <Route path={ROUTES.profiles} element={<Decouvrir />} />
         <Route path={ROUTES.profileDetail} element={<ProfilDetail />} />
         <Route path={ROUTES.payment} element={<Paiement />} />
@@ -68,7 +72,12 @@ export default function AppRoutes() {
           <Route path="demandes" element={<MesDemandes />} />
           <Route path="historique" element={<Historique />} />
           <Route path="notifications" element={<Notifications />} />
-          <Route path="parametres" element={<Parametres />} />
+        </Route>
+        </Route>
+        <Route element={<MemberGate />}>
+          <Route path={ROUTES.dashboardSettings} element={<DashboardLayout />}>
+            <Route index element={<Parametres />} />
+          </Route>
         </Route>
         {PLACEHOLDER_ROUTES.map((path) => (
           <Route key={path} path={path} element={<Placeholder />} />

@@ -1,35 +1,29 @@
 import { ROUTES } from "../routes/routes";
 
 export const NAV_LINKS = [
-  { label: "La plateforme", to: "/#philosophie" },
   { label: "Découvrir", to: ROUTES.profiles },
-  { label: "Fonctionnement", to: "/#fonctionnement" },
-  { label: "Confidentialité", to: "/#confidentialite" },
+  { label: "Favoris", to: ROUTES.dashboardFavorites },
+  { label: "Demandes de coordonnées", to: ROUTES.dashboardRequests },
+  { label: "Mon profil", to: ROUTES.dashboardProfile },
 ];
 
-export const FOOTER_COLUMNS = [
-  {
-    title: "Plateforme",
-    links: [
-      { label: "À propos", to: ROUTES.about },
-      { label: "Nous contacter", to: ROUTES.contact },
-      { label: "Questions fréquentes", to: ROUTES.faq },
-    ],
-  },
-  {
-    title: "Compte",
-    links: [
-      { label: "Mon espace", to: ROUTES.dashboard },
-      { label: "Se connecter", to: ROUTES.login },
-      { label: "Créer un compte", to: ROUTES.signup },
-    ],
-  },
-  {
-    title: "Légal",
-    links: [
-      { label: "Conditions générales d'utilisation", to: ROUTES.terms },
-      { label: "Politique de confidentialité", to: ROUTES.privacy },
-      { label: "Mentions légales", to: ROUTES.legal },
-    ],
-  },
+export const LEGAL_LINKS = [
+  { label: "Conditions d'utilisation", to: ROUTES.terms },
+  { label: "Confidentialité", to: ROUTES.privacy },
+  { label: "Mentions légales", to: ROUTES.legal },
 ];
+
+export const ACCOUNT_LINKS = [
+  { label: "Connexion", to: ROUTES.login },
+  { label: "Inscription", to: ROUTES.signup },
+];
+
+export const APP_NAV_TEXT = {
+  settings: "Paramètres",
+  dashboard: "Tableau de bord",
+  open: "Ouvrir le menu",
+  close: "Fermer le menu",
+  main: "Navigation principale",
+  mobile: "Navigation mobile",
+  legal: "Informations légales",
+};

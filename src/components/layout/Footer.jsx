@@ -1,48 +1,16 @@
 import { Link } from "react-router-dom";
 import { BRAND } from "../../data/brand";
-import { FOOTER_COLUMNS } from "../../data/navigation";
-import Logo from "../common/Logo";
+import { APP_NAV_TEXT, LEGAL_LINKS } from "../../data/navigation";
 import "./Footer.css";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer__grid">
-          <div className="footer__brand">
-            <Logo tone="light" />
-            <p className="footer__tagline">{BRAND.tagline}</p>
-          </div>
-
-          {FOOTER_COLUMNS.map((col) => (
-            <nav
-              key={col.title}
-              className="footer__col"
-              aria-label={`Liens ${col.title}`}
-            >
-              <h3 className="footer__title">{col.title}</h3>
-              <ul className="footer__list">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <Link to={link.to} className="footer__link">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
-
-        <div className="footer__bottom">
-          <p>© {year} {BRAND.name}. Tous droits réservés.</p>
-          <p className="footer__notice">
-            <span className="footer__age">18+</span>
-            Plateforme réservée exclusivement aux personnes majeures.
-          </p>
-        </div>
+    <footer className="app-footer">
+      <div className="container app-footer__inner">
+        <span>{BRAND.name} · 18+</span>
+        <nav aria-label={APP_NAV_TEXT.legal}>
+          {LEGAL_LINKS.map((link) => <Link key={link.to} to={link.to}>{link.label}</Link>)}
+        </nav>
       </div>
     </footer>
   );

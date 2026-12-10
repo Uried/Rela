@@ -26,7 +26,7 @@ import { REQUESTER_TEXT } from "../data/requesterContent";
 import { ROUTES } from "../routes/routes";
 import { useApp } from "../context/AppContext";
 import { computeAge } from "../utils/profileValidation";
-import { patchProfileData } from "../utils/profileStore";
+import { saveProfileDraft } from "../utils/profileStore";
 import {
   isEmail,
   isPasswordValid,
@@ -171,7 +171,7 @@ export default function Inscription() {
         pseudo: values.pseudo,
         email: values.email,
       });
-      patchProfileData({
+      saveProfileDraft({
         pseudo: values.pseudo,
         birthDate: values.birthDate,
         sexe: values.sexe,
@@ -180,7 +180,7 @@ export default function Inscription() {
         situationMatrimoniale: values.situationMatrimoniale,
         typeRequerant: values.typeRequerant,
         termsAcceptance: { acceptedAt: new Date().toISOString(), version: "demo-platform-v1" },
-      });
+      }, 1);
       navigate(ROUTES.createProfile);
     }, 700);
   };

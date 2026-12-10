@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, Eye } from "lucide-react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import Logo from "../components/common/Logo";
 import Button from "../components/common/Button";
-import FormNotice from "../components/form/FormNotice";
 import WizardSidebar from "../components/onboarding/WizardSidebar";
 import ProfilePreview from "../components/onboarding/ProfilePreview";
 import StepGenerales from "../components/onboarding/steps/StepGenerales";
@@ -13,12 +12,11 @@ import StepLangues from "../components/onboarding/steps/StepLangues";
 import StepProjet from "../components/onboarding/steps/StepProjet";
 import StepPresentation from "../components/onboarding/steps/StepPresentation";
 import StepConfidentialite from "../components/onboarding/steps/StepConfidentialite";
-import { COMPLETION_TEXT, ONBOARDING_STEPS } from "../data/onboardingContent";
+import { ONBOARDING_STEPS } from "../data/onboardingContent";
 import { ROUTES } from "../routes/routes";
-import { validateStep } from "../utils/profileValidation";
+import { firstIncompleteStep, profileEntryStep, validateStep } from "../utils/profileValidation";
+import { loadProfileDraft, saveProfileDraft } from "../utils/profileStore";
 import { cn } from "../utils/cn";
-
-const DRAFT_KEY = "rela.profileDraft.v2";
 
 const INITIAL_DATA = {
   pseudo: "",
@@ -61,9 +59,8 @@ const STEP_COMPONENTS = [
 
 function loadDraft() {
   try {
-    const raw = sessionStorage.getItem(DRAFT_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
+    const parsed = loadProfileDraft();
+    if (!parsed) return null;
     return {
       data: { ...INITIAL_DATA, ...parsed.data },
       step: Math.min(Math.max(parsed.step ?? 0, 0), STEP_COMPONENTS.length - 1),
@@ -74,17 +71,24 @@ function loadDraft() {
 }
 
 export default function CreerProfil() {
+  const navigate = useNavigate();
+  const [search] = useSearchParams();
   const [draft] = useState(loadDraft);
-  const [step, setStep] = useState(draft?.step ?? 0);
-  const [maxStep, setMaxStep] = useState(draft?.step ?? 0);
+  const [initialStep] = useState(() => {
+    const requiredStep = profileEntryStep(draft?.data);
+    if (requiredStep !== null) return requiredStep;
+    const requested = Number(search.get("etape"));
+    return search.has("etape") && Number.isInteger(requested) && requested >= 0 && requested < STEP_COMPONENTS.length ? requested : draft?.step ?? 0;
+  });
+  const [step, setStep] = useState(initialStep);
+  const [maxStep, setMaxStep] = useState(initialStep);
   const [data, setData] = useState(draft?.data ?? INITIAL_DATA);
   const [touched, setTouched] = useState({});
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [finished, setFinished] = useState(null);
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ data, step }));
+      saveProfileDraft(data, step);
     } catch {
       // Brouillon non persisté (quota) — le parcours continue en mémoire.
     }
@@ -106,8 +110,15 @@ export default function CreerProfil() {
 
   const goNext = () => {
     if (isLast) {
-      setFinished(true);
-      scrollTop();
+      const missingStep = firstIncompleteStep(data);
+      if (missingStep !== null) {
+        setStep(missingStep);
+        setTouched(Object.fromEntries(Object.keys(validateStep(missingStep, data)).map((key) => [key, true])));
+        scrollTop();
+        return;
+      }
+      saveProfileDraft({ ...data, finalizedAt: new Date().toISOString() }, step);
+      navigate(ROUTES.profiles, { replace: true });
       return;
     }
     const errs = validateStep(step, data);
@@ -160,7 +171,7 @@ export default function CreerProfil() {
             <CheckCircle2 size={14} aria-hidden="true" />
             Brouillon enregistré
           </span>
-          <Link to={ROUTES.home} className="ob-quit">
+          <Link to={ROUTES.dashboardSettings} className="ob-quit">
             Quitter
           </Link>
         </div>
@@ -177,25 +188,6 @@ export default function CreerProfil() {
         </span>
       </header>
 
-      {finished ? (
-        <main className="ob-done">
-          <FormNotice variant="success" title={COMPLETION_TEXT.title}>
-            {COMPLETION_TEXT.text}
-          </FormNotice>
-          <div className="ob-done__actions">
-            <Button onClick={() => setPreviewOpen(true)}>
-              <Eye size={16} aria-hidden="true" />
-              Voir l'aperçu du profil
-            </Button>
-            <Button variant="secondary" onClick={() => setFinished(null)}>
-              Reprendre l'édition
-            </Button>
-            <Button variant="ghost" to={ROUTES.home}>
-              Retour à l'accueil
-            </Button>
-          </div>
-        </main>
-      ) : (
         <div className="ob-body">
           <WizardSidebar
             steps={ONBOARDING_STEPS}
@@ -234,7 +226,6 @@ export default function CreerProfil() {
             </nav>
           </main>
         </div>
-      )}
 
       {previewOpen && (
         <ProfilePreview data={data} onClose={() => setPreviewOpen(false)} />

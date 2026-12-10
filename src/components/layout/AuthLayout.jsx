@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { AUTH_BRAND } from "../../data/authContent";
 import { ROUTES } from "../../routes/routes";
+import { ACCESS } from "../../data/accessContent";
 import Logo from "../common/Logo";
 import "./AuthLayout.css";
 
@@ -46,7 +47,7 @@ export default function AuthLayout() {
       <main className="auth__main">
         <Link to={ROUTES.home} className="auth__back">
           <ArrowLeft size={15} aria-hidden="true" />
-          Retour à l'accueil
+          {ACCESS.back}
         </Link>
         <div className="auth__content" key={pathname}>
           <Outlet />

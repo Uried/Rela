@@ -2,15 +2,39 @@
 // le wizard /creer-profil. Le backend remplacera ce stockage.
 
 const DRAFT_KEY = "rela.profileDraft.v2";
+const listeners = new Set();
+let revision = 0;
+let memoryDraft = null;
+
+export const profileSnapshot = () => revision;
+export function subscribeProfile(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function saveProfileDraft(data, step) {
+  memoryDraft = { data, step };
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(memoryDraft));
+  } catch {}
+  revision += 1;
+  listeners.forEach((listener) => listener());
+}
+
+export function loadProfileDraft() {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    return raw ? JSON.parse(raw) : memoryDraft;
+  } catch {
+    return memoryDraft;
+  }
+}
 
 const has = (v) => v !== undefined && v !== null && String(v).trim() !== "";
 
 export function loadProfileData() {
   try {
-    const raw = sessionStorage.getItem(DRAFT_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    return parsed?.data ?? null;
+    return loadProfileDraft()?.data ?? null;
   } catch {
     return null;
   }
@@ -20,10 +44,7 @@ export function patchProfileData(patch) {
   const current = loadProfileData() ?? {};
   const next = { ...current, ...patch };
   try {
-    sessionStorage.setItem(
-      DRAFT_KEY,
-      JSON.stringify({ ...(JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "{}")), data: next }),
-    );
+    saveProfileDraft(next, loadProfileDraft()?.step ?? 0);
   } catch {
     // Stockage indisponible — les changements restent en mémoire.
   }

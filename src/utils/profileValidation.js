@@ -34,7 +34,7 @@ function validateFormation(d) {
   errors.niveauEtudes = req(d.niveauEtudes);
   errors.domaineFormation = req(d.domaineFormation);
   if (
-    d.diplomes.some(
+    (d.diplomes ?? []).some(
       (e) => (e.intitule || e.etablissement || e.annee) && !e.intitule.trim(),
     )
   ) {
@@ -47,7 +47,7 @@ function validateProfessionnel(d) {
   const errors = {};
   errors.domaineProfessionnel = req(d.domaineProfessionnel);
   if (
-    d.experiences.some(
+    (d.experiences ?? []).some(
       (e) => (e.poste || e.organisation || e.periode) && !e.poste.trim(),
     )
   ) {
@@ -82,7 +82,7 @@ function validatePresentation(d) {
   else if (d.presentation.trim().length < 40) {
     errors.presentation = STEP_ERRORS.minLength(40);
   }
-  if (d.relationTypes.length === 0) {
+  if (!Array.isArray(d.relationTypes) || d.relationTypes.length === 0) {
     errors.relationTypes = STEP_ERRORS.minRelations;
   }
   return errors;
@@ -97,6 +97,16 @@ const VALIDATORS = [
   validatePresentation,
   () => ({}),
 ];
+
+export function firstIncompleteStep(data) {
+  if (!data) return 0;
+  const index = VALIDATORS.findIndex((_, i) => Object.keys(validateStep(i, data)).length > 0);
+  return index === -1 ? null : index;
+}
+
+export function profileEntryStep(data) {
+  return firstIncompleteStep(data) ?? (data?.finalizedAt ? null : VALIDATORS.length - 1);
+}
 
 export function validateStep(stepIndex, data) {
   const raw = VALIDATORS[stepIndex](data);

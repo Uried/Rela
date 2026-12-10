@@ -33,10 +33,19 @@ CSS personnalisé (pas de framework CSS), Lucide React, GSAP.
   dans `src/utils/validation.js`, textes dans `src/data/authContent.js`.
 - Wizard `/creer-profil` : page autonome (chrome dédié), étapes dans
   `components/onboarding/steps/`, brouillon persisté en `sessionStorage`
-  (clé `rela.profileDraft`), options/textes dans
+  (clé `rela.profileDraft.v2`), options/textes dans
   `src/data/onboardingContent.js`, validations par étape dans
   `src/utils/profileValidation.js`.
 - Animations : composant `components/common/Reveal.jsx` (GSAP ScrollTrigger,
   respecte prefers-reduced-motion). Ne pas appliquer de transform CSS sur un
   élément animé par Reveal — utiliser un enfant interne ou des marges.
+- Entrée applicative `/` : `pages/Access.jsx`, sans landing marketing.
+  Visiteur → accès minimal ; session simulée + profil incomplet → wizard ;
+  profil valide et `finalizedAt` renseigné → `/decouvrir`.
+- Gardes frontend : `routes/MemberGate.jsx`. Les paramètres restent accessibles
+  aux sessions avec profil incomplet. Administration démo distincte, non sécurisée.
+- État de profil partagé : `utils/profileStore.js` + `hooks/useProfileData.js`.
+  Utiliser `saveProfileDraft` / `patchProfileData` pour notifier les consommateurs.
+  Le contrôle d'accès au parcours utilise `profileEntryStep` (validations du wizard),
+  jamais le pourcentage de complétude qui comprend des champs facultatifs.
 - Pas de backend, pas d'auth réelle, pas d'appel API externe pour l'instant.

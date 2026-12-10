@@ -49,7 +49,7 @@ export default function Connexion() {
         pseudo: draft?.pseudo ?? values.email.split("@")[0],
         email: values.email,
       });
-      navigate(ROUTES.dashboard);
+      navigate(ROUTES.home, { replace: true });
     }, 700);
   };
 
